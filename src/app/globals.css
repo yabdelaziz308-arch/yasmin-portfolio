@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+/*
+  60-30-10 colour rule
+  - primary   (60%) #FFEFD5 papaya whip  page background, the dominant colour
+  - secondary (30%) #D3D3D3 light grey   header, footer, cards, panels
+  - accent    (10%) #000000 black        buttons, active states, highlights only
+  - ink                #1A1A1A             body text
+  - ink-soft           #4A4A4A             secondary text
+
+  To swap roles, change the hex values below — every page follows.
+*/
+@theme {
+  --color-primary: #ffefd5;
+  --color-secondary: #d3d3d3;
+  --color-accent: #000000;
+  --color-ink: #1a1a1a;
+  --color-ink-soft: #4a4a4a;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
+  --font-script: var(--font-dancing), cursive;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-primary);
+  color: var(--color-ink);
+}
+
+/* ---------- Neon hero (NeonHero.tsx) — one 6.3s cycle, looping ----------
+   Sits directly on the light page background, so the "neon" is inverted:
+   lit  = black lettering with a bright white radiant halo
+   dim  = soft grey lettering, like a switched-off tube (still legible)      */
+.neon-text {
+  color: #9a948b;
+  animation: neon-flicker 6.3s infinite;
+}
+.neon-squiggle {
+  color: var(--color-accent);
+  filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 10px #fff) drop-shadow(0 0 2px rgb(0 0 0 / 0.25));
+}
+.neon-squiggle path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: neon-draw 6.3s infinite cubic-bezier(0.77, 0, 0.175, 1);
+}
+/* white radiant glow on the smaller text; brightens while the squiggle is drawn */
+.neon-glow {
+  text-shadow: 0 0 8px #fff, 0 0 18px rgb(255 255 255 / 0.8);
+  animation: neon-pulse 6.3s infinite;
+}
+/* glowing outline buttons */
+.neon-button,
+.neon-button-soft {
+  animation: neon-button-pulse 6.3s infinite;
+}
+
+@keyframes neon-flicker {
+  0%, 4% { color: #9a948b; text-shadow: none; }
+  6%, 15% { color: var(--color-accent); text-shadow: 0 0 6px #fff, 0 0 16px #fff, 0 0 34px #fff, 0 0 60px rgb(255 255 255 / 0.9); }
+  16.5% { color: #9a948b; text-shadow: none; }
+  18% { color: var(--color-accent); text-shadow: 0 0 6px #fff, 0 0 16px #fff, 0 0 34px #fff; }
+  19.5% { color: #9a948b; text-shadow: none; }
+  21% { color: var(--color-accent); text-shadow: 0 0 6px #fff, 0 0 16px #fff, 0 0 34px #fff; }
+  22.5% { color: #6e6860; text-shadow: 0 0 10px rgb(255 255 255 / 0.6); }
+  24%, 88% { color: var(--color-accent); text-shadow: 0 0 6px #fff, 0 0 16px #fff, 0 0 34px #fff, 0 0 60px rgb(255 255 255 / 0.9); }
+  89.5% { color: #6e6860; text-shadow: 0 0 10px rgb(255 255 255 / 0.6); }
+  91%, 96% { color: var(--color-accent); text-shadow: 0 0 6px #fff, 0 0 16px #fff, 0 0 34px #fff, 0 0 60px rgb(255 255 255 / 0.9); }
+  100% { color: #9a948b; text-shadow: none; }
+}
+
+/* squiggle draws on, holds, then erases forward */
+@keyframes neon-draw {
+  0%, 30% { stroke-dashoffset: 1; opacity: 0; }
+  31% { stroke-dashoffset: 1; opacity: 1; }
+  43%, 75% { stroke-dashoffset: 0; opacity: 1; }
+  83%, 100% { stroke-dashoffset: -1; opacity: 1; }
+}
+
+@keyframes neon-pulse {
+  0%, 30%, 88%, 100% { text-shadow: 0 0 6px rgb(255 255 255 / 0.7), 0 0 12px rgb(255 255 255 / 0.4); }
+  43%, 75% { text-shadow: 0 0 8px #fff, 0 0 20px #fff, 0 0 36px rgb(255 255 255 / 0.8); }
+}
+
+@keyframes neon-button-pulse {
+  0%, 30%, 88%, 100% {
+    box-shadow: 0 0 6px rgb(255 255 255 / 0.7), 0 0 14px rgb(255 255 255 / 0.5);
+  }
+  43%, 75% {
+    box-shadow: 0 0 8px #fff, 0 0 26px #fff, 0 0 44px rgb(255 255 255 / 0.8);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .neon-text {
+    animation: none;
+    color: var(--color-accent);
+    text-shadow: 0 0 6px #fff, 0 0 16px #fff, 0 0 34px #fff;
+  }
+  .neon-squiggle path { animation: none; stroke-dashoffset: 0; }
+  .neon-glow { animation: none; }
+  .neon-button,
+  .neon-button-soft {
+    animation: none;
+    box-shadow: 0 0 8px #fff, 0 0 20px rgb(255 255 255 / 0.8);
+  }
+}
+
+::selection {
+  background-color: var(--color-accent);
+  color: var(--color-primary);
+}
