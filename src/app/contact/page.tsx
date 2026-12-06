@@ -35,7 +35,7 @@ export default function ContactPage() {
                     href={s.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-block rounded-full bg-primary px-4 py-1.5 text-sm font-semibold transition hover:bg-accent hover:text-primary"
+                    className="inline-block rounded-full bg-primary px-4 py-1.5 text-sm font-semibold transition hover:bg-accent"
                   >
                     {s.label} ↗
                   </a>

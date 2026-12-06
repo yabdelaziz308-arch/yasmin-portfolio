@@ -2,20 +2,24 @@
 
 /*
   60-30-10 colour rule
-  - primary   (60%) #FFEFD5 papaya whip  page background, the dominant colour
+  - primary   (60%) #696969 dim grey     page background, the dominant colour
   - secondary (30%) #D3D3D3 light grey   header, footer, cards, panels
   - accent    (10%) #000000 black        buttons, active states, highlights only
-  - ink                #1A1A1A             body text
-  - ink-soft           #4A4A4A             secondary text
+
+  Text colour adapts to the surface it sits on (see "surface text" below):
+  - on primary / accent  → ink #FFFFFF, ink-soft #ECECEC
+  - on secondary         → ink #1A1A1A, ink-soft #4A4A4A
+  So `text-ink` / `text-ink-soft` always mean "readable text for this surface".
 
   To swap roles, change the hex values below — every page follows.
 */
 @theme {
-  --color-primary: #ffefd5;
+  --color-primary: #696969;
   --color-secondary: #d3d3d3;
   --color-accent: #000000;
-  --color-ink: #1a1a1a;
-  --color-ink-soft: #4a4a4a;
+  --color-ink: #ffffff;
+  --color-ink-soft: #ececec;
+  --color-glow: #add8e6; /* LightBlue — hero radiant glow only */
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
@@ -31,26 +35,47 @@ body {
   color: var(--color-ink);
 }
 
+/* ---------- Surface text: light text on dark surfaces, dark text on light ones ---------- */
+@layer base {
+  /* attribute selectors (not :where) so these outrank preflight's `a { color: inherit }`;
+     still in the base layer, so explicit text-* utilities win */
+  [class~="bg-secondary"], [class~="bg-secondary/95"], [class~="bg-secondary/80"], [class~="bg-secondary/70"] {
+    --color-ink: #1a1a1a;
+    --color-ink-soft: #4a4a4a;
+    color: var(--color-ink);
+  }
+  [class~="bg-primary"], [class~="bg-primary/60"], [class~="bg-accent"] {
+    --color-ink: #ffffff;
+    --color-ink-soft: #ececec;
+    color: var(--color-ink);
+  }
+}
+
 /* ---------- Neon hero (NeonHero.tsx) — one 6.3s cycle, looping ----------
-   Sits directly on the light page background, so the "neon" is inverted:
-   lit  = black lettering with a bright white radiant halo
-   dim  = soft grey lettering, like a switched-off tube (still legible)      */
+   Sits directly on the dim-grey page background:
+   lit  = black lettering with a light-blue (#ADD8E6) radiant halo
+   dim  = dark grey lettering, like a switched-off tube (still legible)
+   --glow-core is a paler blue for the tight inner glow layer.            */
+:root {
+  --glow: 173 216 230;      /* LightBlue #ADD8E6 */
+  --glow-core: 214 238 246; /* #D6EEF6 */
+}
 .neon-text {
-  color: #9a948b;
+  color: #3a3a3a;
   animation: neon-flicker 6.3s infinite;
 }
 .neon-squiggle {
-  color: var(--color-accent);
-  filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 10px #fff) drop-shadow(0 0 2px rgb(0 0 0 / 0.25));
+  color: #000000;
+  filter: drop-shadow(0 0 3px rgb(var(--glow-core))) drop-shadow(0 0 10px rgb(var(--glow) / 0.9));
 }
 .neon-squiggle path {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
   animation: neon-draw 6.3s infinite cubic-bezier(0.77, 0, 0.175, 1);
 }
-/* white radiant glow on the smaller text; brightens while the squiggle is drawn */
+/* light-blue radiant glow on the smaller text; brightens while the squiggle is drawn */
 .neon-glow {
-  text-shadow: 0 0 8px #fff, 0 0 18px rgb(255 255 255 / 0.8);
+  text-shadow: 0 0 8px rgb(var(--glow-core)), 0 0 18px rgb(var(--glow) / 0.85);
   animation: neon-pulse 6.3s infinite;
 }
 /* glowing outline buttons */
@@ -60,17 +85,17 @@ body {
 }
 
 @keyframes neon-flicker {
-  0%, 4% { color: #9a948b; text-shadow: none; }
-  6%, 15% { color: var(--color-accent); text-shadow: 0 0 6px #fff, 0 0 16px #fff, 0 0 34px #fff, 0 0 60px rgb(255 255 255 / 0.9); }
-  16.5% { color: #9a948b; text-shadow: none; }
-  18% { color: var(--color-accent); text-shadow: 0 0 6px #fff, 0 0 16px #fff, 0 0 34px #fff; }
-  19.5% { color: #9a948b; text-shadow: none; }
-  21% { color: var(--color-accent); text-shadow: 0 0 6px #fff, 0 0 16px #fff, 0 0 34px #fff; }
-  22.5% { color: #6e6860; text-shadow: 0 0 10px rgb(255 255 255 / 0.6); }
-  24%, 88% { color: var(--color-accent); text-shadow: 0 0 6px #fff, 0 0 16px #fff, 0 0 34px #fff, 0 0 60px rgb(255 255 255 / 0.9); }
-  89.5% { color: #6e6860; text-shadow: 0 0 10px rgb(255 255 255 / 0.6); }
-  91%, 96% { color: var(--color-accent); text-shadow: 0 0 6px #fff, 0 0 16px #fff, 0 0 34px #fff, 0 0 60px rgb(255 255 255 / 0.9); }
-  100% { color: #9a948b; text-shadow: none; }
+  0%, 4% { color: #3a3a3a; text-shadow: none; }
+  6%, 15% { color: #000; text-shadow: 0 0 6px rgb(var(--glow-core)), 0 0 16px rgb(var(--glow)), 0 0 34px rgb(var(--glow) / 0.85), 0 0 60px rgb(var(--glow) / 0.6); }
+  16.5% { color: #3a3a3a; text-shadow: none; }
+  18% { color: #000; text-shadow: 0 0 6px rgb(var(--glow-core)), 0 0 16px rgb(var(--glow)), 0 0 34px rgb(var(--glow) / 0.85); }
+  19.5% { color: #3a3a3a; text-shadow: none; }
+  21% { color: #000; text-shadow: 0 0 6px rgb(var(--glow-core)), 0 0 16px rgb(var(--glow)), 0 0 34px rgb(var(--glow) / 0.85); }
+  22.5% { color: #2a2a2a; text-shadow: 0 0 10px rgb(var(--glow) / 0.5); }
+  24%, 88% { color: #000; text-shadow: 0 0 6px rgb(var(--glow-core)), 0 0 16px rgb(var(--glow)), 0 0 34px rgb(var(--glow) / 0.85), 0 0 60px rgb(var(--glow) / 0.6); }
+  89.5% { color: #2a2a2a; text-shadow: 0 0 10px rgb(var(--glow) / 0.5); }
+  91%, 96% { color: #000; text-shadow: 0 0 6px rgb(var(--glow-core)), 0 0 16px rgb(var(--glow)), 0 0 34px rgb(var(--glow) / 0.85), 0 0 60px rgb(var(--glow) / 0.6); }
+  100% { color: #3a3a3a; text-shadow: none; }
 }
 
 /* squiggle draws on, holds, then erases forward */
@@ -82,35 +107,102 @@ body {
 }
 
 @keyframes neon-pulse {
-  0%, 30%, 88%, 100% { text-shadow: 0 0 6px rgb(255 255 255 / 0.7), 0 0 12px rgb(255 255 255 / 0.4); }
-  43%, 75% { text-shadow: 0 0 8px #fff, 0 0 20px #fff, 0 0 36px rgb(255 255 255 / 0.8); }
+  0%, 30%, 88%, 100% { text-shadow: 0 0 6px rgb(var(--glow-core) / 0.8), 0 0 12px rgb(var(--glow) / 0.5); }
+  43%, 75% { text-shadow: 0 0 8px rgb(var(--glow-core)), 0 0 20px rgb(var(--glow)), 0 0 36px rgb(var(--glow) / 0.85); }
 }
 
 @keyframes neon-button-pulse {
   0%, 30%, 88%, 100% {
-    box-shadow: 0 0 6px rgb(255 255 255 / 0.7), 0 0 14px rgb(255 255 255 / 0.5);
+    box-shadow: 0 0 6px rgb(var(--glow) / 0.75), 0 0 14px rgb(var(--glow) / 0.5);
   }
   43%, 75% {
-    box-shadow: 0 0 8px #fff, 0 0 26px #fff, 0 0 44px rgb(255 255 255 / 0.8);
+    box-shadow: 0 0 8px rgb(var(--glow-core)), 0 0 26px rgb(var(--glow)), 0 0 44px rgb(var(--glow) / 0.8);
   }
 }
 
+/* ---------- Hero ambient orbs (jellyfish-style background) ----------
+   Blurred blobs whose outlines morph, scale and drift (12s), while their
+   opacity and blur pulse (6s). The container is radially masked so there
+   is no visible frame or hard edge. */
+.hero-orbs {
+  overflow: hidden;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 45%, transparent 78%);
+  mask-image: radial-gradient(ellipse at center, #000 45%, transparent 78%);
+}
+.jelly-orb {
+  position: absolute;
+  border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%;
+  filter: blur(32px);
+  opacity: 0.7;
+  animation:
+    orb-morph 12s ease-in-out infinite,
+    orb-pulse 6s ease-in-out infinite;
+}
+@keyframes orb-morph {
+  0%, 100% {
+    border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%;
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+  33% {
+    border-radius: 63% 37% 41% 59% / 58% 62% 38% 42%;
+    transform: translate(24px, -18px) scale(1.12) rotate(40deg);
+  }
+  66% {
+    border-radius: 37% 63% 52% 48% / 38% 55% 45% 62%;
+    transform: translate(-18px, 14px) scale(0.92) rotate(-25deg);
+  }
+}
+@keyframes orb-pulse {
+  0%, 100% { opacity: 0.55; filter: blur(28px); }
+  50% { opacity: 0.95; filter: blur(48px); }
+}
+
+/* hero photo melts into the page at the bottom */
+.hero-photo {
+  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+}
+
+/* ---------- Full-Stack section (Jellyfish.tsx + skill pills) ---------- */
+/* body rises on each bell contraction — synced with the 3s bell morph */
+.jelly-swim {
+  animation: jelly-swim 3s infinite;
+}
+@keyframes jelly-swim {
+  0% { transform: translateY(0); animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
+  30% { transform: translateY(-12px); animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1); }
+  100% { transform: translateY(0); }
+}
+/* skill pills drift gently like they're floating in water */
+.skill-float {
+  animation: skill-float 4s ease-in-out infinite;
+}
+@keyframes skill-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .jelly-swim,
+  .skill-float,
+  .jelly-orb {
+    animation: none;
+  }
   .neon-text {
     animation: none;
-    color: var(--color-accent);
-    text-shadow: 0 0 6px #fff, 0 0 16px #fff, 0 0 34px #fff;
+    color: #000;
+    text-shadow: 0 0 6px rgb(var(--glow-core)), 0 0 16px rgb(var(--glow)), 0 0 34px rgb(var(--glow) / 0.85);
   }
   .neon-squiggle path { animation: none; stroke-dashoffset: 0; }
   .neon-glow { animation: none; }
   .neon-button,
   .neon-button-soft {
     animation: none;
-    box-shadow: 0 0 8px #fff, 0 0 20px rgb(255 255 255 / 0.8);
+    box-shadow: 0 0 8px rgb(var(--glow-core)), 0 0 20px rgb(var(--glow) / 0.8);
   }
 }
 
 ::selection {
   background-color: var(--color-accent);
-  color: var(--color-primary);
+  color: #ffffff;
 }

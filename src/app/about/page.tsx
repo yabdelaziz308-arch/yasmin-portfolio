@@ -39,7 +39,7 @@ export default function AboutPage() {
           </p>
           <Link
             href="/skills"
-            className="inline-block rounded-full bg-accent px-7 py-3 text-base font-semibold text-primary transition hover:bg-accent/75"
+            className="inline-block rounded-full bg-accent px-7 py-3 text-base font-semibold text-ink transition hover:bg-accent/75"
           >
             See my skills →
           </Link>

@@ -8,7 +8,7 @@ export default function NotFound() {
       <p className="mt-3 text-ink-soft">The page you&apos;re looking for doesn&apos;t exist.</p>
       <Link
         href="/"
-        className="mt-8 inline-block rounded-full bg-accent px-7 py-3 font-semibold text-primary transition hover:bg-accent/75"
+        className="mt-8 inline-block rounded-full bg-accent px-7 py-3 font-semibold text-ink transition hover:bg-accent/75"
       >
         Back home
       </Link>

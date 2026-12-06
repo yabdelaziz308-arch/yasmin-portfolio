@@ -42,7 +42,7 @@ export default async function ProjectDetailsPage({ params }: Props) {
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-full bg-accent px-6 py-2.5 font-semibold text-primary transition hover:bg-accent/75"
+                className="rounded-full bg-accent px-6 py-2.5 font-semibold text-ink transition hover:bg-accent/75"
               >
                 Live demo ↗
               </a>
@@ -52,7 +52,7 @@ export default async function ProjectDetailsPage({ params }: Props) {
                 href={project.repoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-full border-2 border-ink px-6 py-2.5 font-semibold transition hover:bg-primary"
+                className="rounded-full border-2 border-ink px-6 py-2.5 font-semibold transition hover:bg-white/50"
               >
                 Source on GitHub ↗
               </a>
