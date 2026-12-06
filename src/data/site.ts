@@ -26,7 +26,6 @@ export const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
 export const navLinks = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About Me" },
-  { href: "/skills", label: "Technical Skills" },
   { href: "/projects", label: "Projects" },
   { href: "/contact", label: "Contact" },
 ] as const;

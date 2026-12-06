@@ -10,8 +10,9 @@ export interface SkillGroup {
   skills: Skill[];
 }
 
-// Grouped to match the title "AI Builder | AI Product Designer".
-// The first 3–4 skills of each group are shown on the Home page.
+// Grouped to match the title "AI Builder | AI Product Designer | Full-Stack Developer".
+// The first 4 skills of each group are shown in the Home page's "What I Do" section.
+// (Levels are kept for reference; they are no longer displayed.)
 export const skillGroups: SkillGroup[] = [
   {
     category: "AI Builder",

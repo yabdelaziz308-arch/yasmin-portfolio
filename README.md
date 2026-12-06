@@ -8,7 +8,6 @@ Personal portfolio website built with **Next.js**, **React**, **TypeScript** and
 | --- | --- |
 | `/` | Home |
 | `/about` | About Me |
-| `/skills` | Technical Skills |
 | `/projects` | Projects |
 | `/projects/[slug]` | Project Details |
 | `/contact` | Contact |
@@ -30,7 +29,7 @@ Defined in [`src/app/globals.css`](src/app/globals.css) and used as Tailwind cla
 All content lives in typed data files — no need to touch the page code:
 
 - [`src/data/site.ts`](src/data/site.ts) — name, role, tagline, email, social links
-- [`src/data/skills.ts`](src/data/skills.ts) — skill categories and levels
+- [`src/data/skills.ts`](src/data/skills.ts) — skills shown in the Home page's "What I Do" section
 - [`src/data/projects.ts`](src/data/projects.ts) — projects (each `slug` becomes a details page)
 
 ## Getting started

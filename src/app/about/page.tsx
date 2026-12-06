@@ -38,10 +38,10 @@ export default function AboutPage() {
             working on side projects.
           </p>
           <Link
-            href="/skills"
+            href="/projects"
             className="inline-block rounded-full bg-accent px-7 py-3 text-base font-semibold text-ink transition hover:bg-accent-hover"
           >
-            See my skills →
+            See my projects →
           </Link>
         </div>
 

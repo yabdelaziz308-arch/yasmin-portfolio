@@ -39,12 +39,6 @@ export default function HomePage() {
                 </div>
               ))}
             </div>
-            <Link
-              href="/skills"
-              className="mt-6 inline-block text-sm font-semibold underline-offset-4 hover:underline hover:decoration-glow hover:decoration-2"
-            >
-              All skills →
-            </Link>
           </div>
         </div>
       </section>

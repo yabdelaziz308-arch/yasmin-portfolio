@@ -36,7 +36,6 @@ export default function NeonHero() {
           alt={`Portrait of ${site.name}`}
           fill
           priority
-          placeholder="blur"
           sizes="(min-width: 768px) 44vw, 224px"
           className="hero-photo object-contain object-bottom"
         />
