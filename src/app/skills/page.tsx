@@ -16,7 +16,7 @@ export default function SkillsPage() {
       <SectionHeading
         eyebrow="What I work with"
         title="Technical Skills"
-        description="The languages, frameworks and tools I use to design and build for the web."
+        description="How I design and build AI-powered products, from the first prompt and prototype to a working app."
       />
 
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">

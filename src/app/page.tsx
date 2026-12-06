@@ -3,35 +3,43 @@ import Jellyfish from "@/components/Jellyfish";
 import NeonHero from "@/components/NeonHero";
 import ProjectCard from "@/components/ProjectCard";
 import { projects } from "@/data/projects";
-import { skillGroups } from "@/data/skills";
+import { homeSkillGroups } from "@/data/skills";
 
 export default function HomePage() {
   const featured = projects.filter((p) => p.featured).slice(0, 3);
-  const topSkills = skillGroups.flatMap((g) => g.skills).slice(0, 8);
 
   return (
     <>
       {/* Hero */}
       <NeonHero />
 
-      {/* Full-Stack skills with morphing jellyfish */}
+      {/* Skills (AI Builder / AI Product Designer / Full-Stack) with morphing jellyfish */}
       <section className="mt-16 overflow-hidden rounded-2xl bg-secondary p-6 sm:p-10">
         <div className="grid items-center gap-6 md:grid-cols-[220px_1fr] md:gap-10">
           <Jellyfish className="mx-auto w-40 sm:w-52" />
           <div className="text-center md:text-left">
-            <h2 className="font-serif text-4xl font-bold">Full-Stack</h2>
+            <h2 className="font-serif text-3xl font-bold sm:text-4xl">What I Do</h2>
             <div className="mx-auto mt-3 h-1 w-16 rounded-full bg-accent md:mx-0" />
-            <ul className="mt-6 flex flex-wrap justify-center gap-3 md:justify-start">
-              {topSkills.map((s, i) => (
-                <li
-                  key={s.name}
-                  className="skill-float rounded-full bg-primary px-4 py-1.5 text-sm font-medium shadow-sm"
-                  style={{ animationDelay: `${(i * -0.55).toFixed(2)}s` }}
-                >
-                  {s.name}
-                </li>
+            <div className="mt-6 space-y-5">
+              {homeSkillGroups.map((group, gi) => (
+                <div key={group.category}>
+                  <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-ink-soft">
+                    {group.category}
+                  </h3>
+                  <ul className="mt-2 flex flex-wrap justify-center gap-2.5 md:justify-start">
+                    {group.skills.map((s, i) => (
+                      <li
+                        key={s.name}
+                        className="skill-float rounded-full bg-primary px-4 py-1.5 text-sm font-medium shadow-sm"
+                        style={{ animationDelay: `${((gi * 4 + i) * -0.55).toFixed(2)}s` }}
+                      >
+                        {s.name}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               ))}
-            </ul>
+            </div>
             <Link
               href="/skills"
               className="mt-6 inline-block text-sm font-semibold underline-offset-4 hover:underline hover:decoration-accent hover:decoration-2"

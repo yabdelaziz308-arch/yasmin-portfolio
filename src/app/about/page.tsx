@@ -13,7 +13,7 @@ const timeline = [
 
 const facts = [
   { label: "Location", value: site.location },
-  { label: "Focus", value: "Frontend & Full-stack" },
+  { label: "Focus", value: "AI products & full-stack apps" },
   { label: "Email", value: site.email },
 ];
 
