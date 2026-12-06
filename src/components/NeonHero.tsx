@@ -16,10 +16,10 @@ import { site } from "@/data/site";
  */
 export default function NeonHero() {
   return (
-    <section className="relative isolate py-10 sm:py-14 md:flex md:min-h-[600px] md:items-center md:py-20">
-      {/* Ambient jellyfish-style background: soft blurred orbs that morph, pulse and drift.
-          Frameless — the container's edges are masked so the glow melts into the page. */}
-      <div aria-hidden className="hero-orbs pointer-events-none absolute -inset-x-6 inset-y-0 -z-20">
+    <section className="hero-panel relative isolate overflow-hidden rounded-[2rem] px-6 pt-10 sm:px-10 md:flex md:min-h-[600px] md:items-center md:px-14 md:py-16">
+      {/* Ambient jellyfish-style background: soft blurred orbs that morph, pulse and drift,
+          masked so the glow melts into the glass panel. */}
+      <div aria-hidden className="hero-orbs pointer-events-none absolute inset-0 -z-20">
         <span className="jelly-orb top-[8%] left-[2%] h-64 w-64 bg-accent sm:h-80 sm:w-80" style={{ animationDelay: "0s, -1s" }} />
         <span className="jelly-orb top-[30%] right-[6%] h-80 w-80 bg-accent sm:h-[26rem] sm:w-[26rem]" style={{ animationDelay: "-4s, -3s" }} />
         <span className="jelly-orb bottom-[4%] left-[30%] h-56 w-72 bg-glow/60" style={{ animationDelay: "-8s, -2s" }} />
@@ -28,7 +28,7 @@ export default function NeonHero() {
       </div>
 
       {/* Background photo */}
-      <div className="relative -z-10 mx-auto mb-6 h-80 w-56 md:absolute md:inset-y-0 md:right-0 md:mb-0 md:h-full md:w-[44%]">
+      <div className="relative -z-10 mx-auto mb-6 h-80 w-56 md:absolute md:inset-y-0 md:right-6 md:mb-0 md:h-full md:w-[42%]">
         <div className="absolute top-[42%] left-1/2 h-[70%] w-[95%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/40 blur-3xl" />
         <div className="absolute top-[42%] left-1/2 h-[55%] w-[70%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-glow/25 blur-2xl" />
         <Image
@@ -43,10 +43,8 @@ export default function NeonHero() {
       </div>
 
       {/* Neon content */}
-      <div className="relative text-center md:w-[58%] md:text-left">
-        <p className="inline-block rounded-full border border-glow/40 bg-accent/15 px-4 py-1.5 text-sm font-bold uppercase tracking-[0.3em] text-glow shadow-[0_0_18px_rgb(99_102_241/0.35)]">
-          👋 Hi, I&apos;m
-        </p>
+      <div className="relative pb-10 text-center md:w-[58%] md:pb-0 md:text-left">
+        <p className="eyebrow">👋 Hi, I&apos;m</p>
 
         <h1 className="neon-text mt-4 font-script text-5xl leading-tight sm:text-6xl lg:text-7xl">
           {site.name}

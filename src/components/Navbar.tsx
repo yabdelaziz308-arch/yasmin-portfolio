@@ -14,20 +14,26 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 bg-secondary/95 shadow-sm backdrop-blur">
-      <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+    <header className="sticky top-3 z-50 mx-auto mt-3 w-full max-w-6xl px-4 sm:px-6">
+      <div className="rounded-2xl border border-white/10 bg-secondary/70 shadow-sm backdrop-blur-xl">
+      <nav className="flex items-center justify-between py-2.5 pr-2.5 pl-3">
         <Link
           href="/"
-          className="font-serif text-2xl font-bold tracking-tight text-ink"
+          className="flex items-center gap-2.5 font-serif text-lg font-bold text-ink"
           onClick={() => setOpen(false)}
         >
+          <span
+            aria-hidden
+            className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-accent to-glow text-xs font-bold text-white shadow-[0_0_14px_rgb(99_102_241/0.6)]"
+          >
+            YA
+          </span>
           {site.name}
-          <span className="text-glow">.</span>
         </Link>
 
         <button
           type="button"
-          className="rounded-md bg-primary px-3 py-1.5 text-sm font-medium md:hidden"
+          className="rounded-xl border border-white/10 bg-white/5 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-white/10 md:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
           onClick={() => setOpen((v) => !v)}
@@ -54,7 +60,7 @@ export default function Navbar() {
       </nav>
 
       {open && (
-        <ul id="mobile-menu" className="px-6 pb-4 md:hidden">
+        <ul id="mobile-menu" className="px-3 pb-3 md:hidden">
           {navLinks.map((link) => (
             <li key={link.href}>
               <Link
@@ -70,6 +76,7 @@ export default function Navbar() {
           ))}
         </ul>
       )}
+      </div>
     </header>
   );
 }

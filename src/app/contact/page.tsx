@@ -16,18 +16,18 @@ export default function ContactPage() {
 
       <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr]">
         <div className="space-y-6">
-          <div className="rounded-2xl border-l-8 border-accent bg-secondary p-6 shadow-sm">
-            <h2 className="text-sm font-semibold uppercase tracking-widest text-ink-soft">Email</h2>
+          <div className="rounded-2xl bg-secondary p-6 shadow-sm">
+            <h2 className="eyebrow">Email</h2>
             <a href={`mailto:${site.email}`} className="mt-2 block text-lg font-semibold break-all hover:underline">
               {site.email}
             </a>
           </div>
           <div className="rounded-2xl bg-secondary p-6 shadow-sm">
-            <h2 className="text-sm font-semibold uppercase tracking-widest text-ink-soft">Location</h2>
+            <h2 className="eyebrow">Location</h2>
             <p className="mt-2 text-lg font-semibold">{site.location}</p>
           </div>
           <div className="rounded-2xl bg-secondary p-6 shadow-sm">
-            <h2 className="text-sm font-semibold uppercase tracking-widest text-ink-soft">Find me online</h2>
+            <h2 className="eyebrow">Find me online</h2>
             <ul className="mt-3 flex flex-wrap gap-3">
               {site.socials.map((s) => (
                 <li key={s.label}>

@@ -21,12 +21,17 @@
   --color-ink-soft: #cbd5e1;
   --color-glow: #a5b4fc;
 
-  /* shadows tuned for a dark UI: a hairline edge + soft depth */
-  --shadow-sm: 0 0 0 1px rgb(255 255 255 / 0.06), 0 10px 30px -12px rgb(0 0 0 / 0.5);
-  --shadow-md: 0 0 0 1px rgb(165 180 252 / 0.25), 0 18px 40px -14px rgb(99 102 241 / 0.45);
+  /* glass-card shadows: hairline edge + lit top edge + soft depth */
+  --shadow-sm: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 0 0 1px rgb(255 255 255 / 0.08), 0 20px 40px -20px rgb(0 0 0 / 0.6);
+  --shadow-md: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 0 0 1px rgb(165 180 252 / 0.3), 0 24px 48px -18px rgb(99 102 241 / 0.4);
+
+  /* larger, softer corners on cards and panels */
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 2rem;
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
+  /* `font-serif` is the display/heading font (kept as the class name used across pages) */
+  --font-serif: var(--font-grotesk), ui-sans-serif, system-ui, sans-serif;
   --font-script: var(--font-dancing), cursive;
 }
 
@@ -34,9 +39,60 @@ html {
   scroll-behavior: smooth;
 }
 
+/* navy page with a faint technical grid and soft indigo light at the top */
 body {
   background-color: var(--color-primary);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 20% -10%, rgb(99 102 241 / 0.16), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 90% 0%, rgb(165 180 252 / 0.08), transparent 60%),
+    linear-gradient(rgb(255 255 255 / 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.025) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 56px 56px, 56px 56px;
+  background-attachment: fixed;
   color: var(--color-ink);
+}
+
+/* tight, modern headings */
+.font-serif {
+  letter-spacing: -0.025em;
+}
+
+/* small coloured label above headings */
+.eyebrow {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-glow);
+}
+
+/* footer card: slate glass that warms to indigo at the bottom-right */
+.footer-card {
+  background-color: #1d2939;
+  background-image:
+    radial-gradient(ellipse 60% 90% at 100% 100%, rgb(99 102 241 / 0.25), transparent 70%),
+    linear-gradient(180deg, rgb(255 255 255 / 0.05), transparent 50%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 0 0 1px rgb(255 255 255 / 0.08);
+}
+
+/* ---------- Hero panel: large glass card with a diagonal light streak ---------- */
+.hero-panel {
+  background-color: rgb(29 41 57 / 0.55);
+  background-image:
+    radial-gradient(ellipse 70% 80% at 0% 0%, rgb(99 102 241 / 0.22), transparent 60%),
+    linear-gradient(160deg, rgb(255 255 255 / 0.06), transparent 45%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1), 0 0 0 1px rgb(255 255 255 / 0.08), 0 30px 60px -30px rgb(0 0 0 / 0.7);
+  backdrop-filter: blur(12px);
+}
+.hero-panel::after {
+  content: "";
+  position: absolute;
+  inset: -20% auto -20% 52%;
+  width: 18%;
+  transform: skewX(-22deg);
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.045), transparent);
+  pointer-events: none;
+  z-index: -5;
 }
 
 /* ---------- Surfaces: every surface is dark, so text is always light ---------- */
@@ -47,9 +103,18 @@ body {
   [class~="bg-primary"], [class~="bg-primary/60"] {
     color: var(--color-ink);
   }
-  /* cards get a hairline edge so they read as layers on the navy background */
+  /* glass cards: lighter at the top, fading down, with a hairline edge */
   [class~="bg-secondary"] {
-    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06), 0 10px 30px -12px rgb(0 0 0 / 0.5);
+    background-image: linear-gradient(180deg, rgb(255 255 255 / 0.06), rgb(255 255 255 / 0) 55%);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 0 0 1px rgb(255 255 255 / 0.08), 0 20px 40px -20px rgb(0 0 0 / 0.6);
+  }
+  /* primary buttons and active states: indigo → lighter indigo gradient */
+  a[class~="bg-accent"], button[class~="bg-accent"] {
+    background-image: linear-gradient(135deg, #6366f1, #818cf8);
+    box-shadow: 0 8px 24px -10px rgb(99 102 241 / 0.8), inset 0 1px 0 rgb(255 255 255 / 0.2);
+  }
+  a[class~="bg-accent"]:hover, button[class~="bg-accent"]:hover {
+    background-image: linear-gradient(135deg, #4f46e5, #6366f1);
   }
   /* pills/inputs sitting on cards */
   [class~="bg-primary"] {

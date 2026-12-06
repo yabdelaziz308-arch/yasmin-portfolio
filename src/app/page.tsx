@@ -19,11 +19,10 @@ export default function HomePage() {
           <Jellyfish className="mx-auto w-40 sm:w-52" />
           <div className="text-center md:text-left">
             <h2 className="font-serif text-3xl font-bold sm:text-4xl">What I Do</h2>
-            <div className="mx-auto mt-3 h-1 w-16 rounded-full bg-accent md:mx-0" />
             <div className="mt-6 space-y-5">
               {homeSkillGroups.map((group, gi) => (
                 <div key={group.category}>
-                  <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-ink-soft">
+                  <h3 className="eyebrow">
                     {group.category}
                   </h3>
                   <ul className="mt-2 flex flex-wrap justify-center gap-2.5 md:justify-start">
@@ -54,8 +53,8 @@ export default function HomePage() {
       <section className="mt-24">
         <div className="mb-8 flex items-end justify-between gap-4">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-widest text-ink-soft">Selected work</p>
-            <h2 className="mt-2 font-serif text-4xl font-bold">Featured Projects</h2>
+            <p className="eyebrow">Selected work</p>
+            <h2 className="mt-3 font-serif text-4xl font-bold">Featured Projects</h2>
           </div>
           <Link
             href="/projects"
@@ -71,23 +70,25 @@ export default function HomePage() {
         </div>
         <Link
           href="/projects"
-          className="mt-8 block rounded-full border-2 border-accent py-3 text-center font-semibold transition-colors hover:bg-accent hover:text-white sm:hidden"
+          className="mt-8 block rounded-full border border-white/15 bg-white/5 py-3 text-center font-semibold transition-colors hover:border-glow/60 hover:bg-accent/20 sm:hidden"
         >
           All projects →
         </Link>
       </section>
 
       {/* CTA */}
-      <section className="mt-24 rounded-3xl bg-secondary px-8 py-14 text-center">
-        <h2 className="font-serif text-3xl font-bold sm:text-4xl">Let&apos;s build something together</h2>
-        <p className="mx-auto mt-4 max-w-xl text-ink-soft">
-          I&apos;m open to new opportunities and collaborations. I&apos;d love to hear from you.
-        </p>
+      <section className="mt-24 flex flex-col gap-8 rounded-3xl bg-secondary px-8 py-10 sm:px-10 md:flex-row md:items-center md:justify-between">
+        <div>
+          <h2 className="font-serif text-3xl font-bold">Let&apos;s build something together</h2>
+          <p className="mt-3 max-w-xl text-ink-soft">
+            I&apos;m open to new opportunities and collaborations. I&apos;d love to hear from you.
+          </p>
+        </div>
         <Link
           href="/contact"
-          className="mt-8 inline-block rounded-full bg-accent px-8 py-3 font-semibold text-ink transition hover:bg-accent-hover"
+          className="shrink-0 self-start rounded-full bg-accent px-7 py-3 font-semibold text-ink transition hover:bg-accent-hover md:self-auto"
         >
-          Contact me
+          Contact me →
         </Link>
       </section>
     </>

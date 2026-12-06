@@ -29,8 +29,8 @@ export default async function ProjectDetailsPage({ params }: Props) {
         ← Back to projects
       </Link>
 
-      <header className="mt-6 rounded-3xl border-l-8 border-accent bg-secondary px-8 py-12">
-        <p className="text-sm font-semibold uppercase tracking-widest text-ink-soft">
+      <header className="hero-panel relative isolate mt-6 overflow-hidden rounded-3xl px-8 py-12 sm:px-12">
+        <p className="eyebrow">
           {project.year} · {project.category}
         </p>
         <h1 className="mt-3 font-serif text-4xl font-bold sm:text-5xl">{project.title}</h1>
@@ -74,7 +74,7 @@ export default async function ProjectDetailsPage({ params }: Props) {
           <ul className="mt-4 space-y-3">
             {project.features.map((f) => (
               <li key={f} className="flex gap-3 text-ink-soft">
-                <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-accent" />
+                <svg aria-hidden viewBox="0 0 20 20" fill="none" className="mt-1 h-4 w-4 shrink-0 text-glow"><path d="M4 10.5l4 4 8-9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
                 {f}
               </li>
             ))}
