@@ -11,8 +11,8 @@ export interface SkillGroup {
 }
 
 // Grouped to match the title "AI Builder | AI Product Designer | Full-Stack Developer".
-// The first 4 skills of each group are shown in the Home page's "What I Do" section.
-// (Levels are kept for reference; they are no longer displayed.)
+// Every group and skill is shown in the Home page's "What I Do" section.
+// (Levels are kept for reference; they are not displayed.)
 export const skillGroups: SkillGroup[] = [
   {
     category: "AI Builder",
@@ -58,8 +58,3 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
 ];
-
-/** Groups shown in the Home page's jellyfish section, with their top skills. */
-export const homeSkillGroups = skillGroups
-  .filter((g) => g.category !== "Tools & Workflow")
-  .map((g) => ({ category: g.category, skills: g.skills.slice(0, 4) }));
