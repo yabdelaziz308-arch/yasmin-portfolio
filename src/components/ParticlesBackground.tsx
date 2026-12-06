@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 
 type Kind = "dot" | "ring" | "stroke";
@@ -28,14 +29,21 @@ function cssVar(name: string, fallback: string) {
  * Ambient floating-particles background.
  * Fixed behind all content, ignores the mouse, respects "reduce motion",
  * and uses the site palette (secondary = light grey, accent = black).
+ * Full strength on the Home page; fewer and fainter on text-heavy pages
+ * so particles don't compete with paragraphs.
  */
 export default function ParticlesBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const pathname = usePathname();
+  const subtle = pathname !== "/";
 
   useEffect(() => {
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext("2d");
     if (!canvas || !ctx) return;
+
+    const alphaScale = subtle ? 0.3 : 1;
+    const countScale = subtle ? 0.5 : 1;
 
     // [colour, min opacity, max opacity] — weighted towards light grey,
     // with a few faint black particles as the accent.
@@ -69,7 +77,7 @@ export default function ParticlesBackground() {
         spin: rand(-0.6, 0.6),
         kind: pick(kinds),
         color,
-        alpha: rand(minAlpha, maxAlpha),
+        alpha: rand(minAlpha, maxAlpha) * alphaScale,
       };
     }
 
@@ -83,7 +91,7 @@ export default function ParticlesBackground() {
       canvas!.style.height = `${height}px`;
       ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const count = Math.min(80, Math.round((width * height) / 16000));
+      const count = Math.round(Math.min(80, (width * height) / 16000) * countScale);
       particles = Array.from({ length: count }, () => makeParticle(true));
     }
 
@@ -155,7 +163,7 @@ export default function ParticlesBackground() {
       cancelAnimationFrame(frame);
       window.removeEventListener("resize", onResize);
     };
-  }, []);
+  }, [subtle]);
 
   return (
     <canvas

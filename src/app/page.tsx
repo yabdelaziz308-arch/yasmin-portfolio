@@ -61,6 +61,12 @@ export default function HomePage() {
             <ProjectCard key={p.slug} project={p} />
           ))}
         </div>
+        <Link
+          href="/projects"
+          className="mt-8 block rounded-full border-2 border-accent py-3 text-center font-semibold transition-colors hover:bg-accent hover:text-white sm:hidden"
+        >
+          All projects →
+        </Link>
       </section>
 
       {/* CTA */}

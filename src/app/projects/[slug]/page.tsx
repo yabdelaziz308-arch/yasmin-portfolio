@@ -31,7 +31,7 @@ export default async function ProjectDetailsPage({ params }: Props) {
 
       <header className="mt-6 rounded-3xl border-l-8 border-accent bg-secondary px-8 py-12">
         <p className="text-sm font-semibold uppercase tracking-widest text-ink-soft">
-          {project.year} · {project.role}
+          {project.year} · {project.category}
         </p>
         <h1 className="mt-3 font-serif text-4xl font-bold sm:text-5xl">{project.title}</h1>
         <p className="mt-4 max-w-2xl text-lg">{project.summary}</p>

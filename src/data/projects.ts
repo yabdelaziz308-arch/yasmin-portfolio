@@ -9,7 +9,8 @@ export interface Project {
   tech: string[];
   features: string[];
   year: string;
-  role: string;
+  /** Short label shown on cards, e.g. "Desktop app · Productivity" */
+  category: string;
   featured?: boolean;
   liveUrl?: string;
   repoUrl?: string;
@@ -34,7 +35,7 @@ export const projects: Project[] = [
       "Packaged as a desktop app (Windows, Linux AppImage and .deb)",
     ],
     year: "2026",
-    role: "Design & development",
+    category: "Desktop app · Reading",
     featured: true,
     repoUrl: "https://github.com/yabdelaziz308-arch/e-reader-app",
   },
@@ -56,7 +57,7 @@ export const projects: Project[] = [
       "Packaged for Linux (AppImage and .deb)",
     ],
     year: "2026",
-    role: "Design & development",
+    category: "Desktop app · Productivity",
     featured: true,
     repoUrl: "https://github.com/yabdelaziz308-arch/focus-timer-app",
   },
@@ -78,7 +79,7 @@ export const projects: Project[] = [
       "Packaged as a Linux AppImage with custom app icons",
     ],
     year: "2026",
-    role: "Design & development",
+    category: "Desktop app · Network tools",
     featured: true,
     repoUrl: "https://github.com/yabdelaziz308-arch/speed-test-app",
   },
@@ -87,7 +88,7 @@ export const projects: Project[] = [
     title: "Personal Portfolio",
     summary: "This website — built with Next.js, TypeScript and Tailwind CSS.",
     description: [
-      "My personal portfolio, designed around a soft papaya-whip, light-grey and black palette using the 60-30-10 colour rule, with an animated neon hero and floating particles.",
+      "My personal portfolio, designed around a dim-grey, light-grey and black palette using the 60-30-10 colour rule, with an animated neon hero and floating particles.",
     ],
     tech: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
     features: [
@@ -97,7 +98,7 @@ export const projects: Project[] = [
       "Responsive navigation",
     ],
     year: "2026",
-    role: "Design & development",
+    category: "Website · Personal brand",
     repoUrl: "https://github.com/yabdelaziz308-arch/yasmin-portfolio",
   },
 ];

@@ -43,7 +43,7 @@ export default function NeonHero() {
 
       {/* Neon content */}
       <div className="relative text-center md:w-[58%] md:text-left">
-        <p className="neon-glow text-sm font-bold uppercase tracking-[0.3em] text-accent">
+        <p className="inline-block rounded-full bg-glow px-4 py-1.5 text-sm font-bold uppercase tracking-[0.3em] text-black shadow-[0_0_18px_rgb(173_216_230/0.8)]">
           👋 Hi, I&apos;m
         </p>
 
@@ -67,7 +67,7 @@ export default function NeonHero() {
           />
         </svg>
 
-        <p className="neon-glow mt-4 text-base font-bold uppercase tracking-[0.2em] text-accent sm:text-xl">
+        <p className="neon-glow mt-4 text-lg font-bold uppercase tracking-[0.2em] text-accent sm:text-xl">
           {site.role}
         </p>
 

@@ -9,7 +9,7 @@ export default function ProjectCard({ project }: { project: Project }) {
     >
       <div className="mb-4 flex items-center justify-between text-xs font-medium text-ink-soft">
         <span>{project.year}</span>
-        <span className="rounded-full bg-primary px-2.5 py-1">{project.role}</span>
+        <span className="rounded-full bg-primary px-2.5 py-1">{project.category}</span>
       </div>
       <h3 className="font-serif text-2xl font-semibold group-hover:underline group-hover:decoration-accent">
         {project.title}
