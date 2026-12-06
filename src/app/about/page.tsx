@@ -5,12 +5,6 @@ import { site } from "@/data/site";
 
 export const metadata: Metadata = { title: "About Me" };
 
-const timeline = [
-  { year: "2026", title: "Software Developer", text: "Building modern web apps with React and Next.js." },
-  { year: "2025", title: "Frontend Projects", text: "Shipped personal projects and deepened TypeScript skills." },
-  { year: "2024", title: "Started Coding", text: "Fell in love with building things for the web." },
-];
-
 const facts = [
   { label: "Location", value: site.location },
   { label: "Focus", value: "AI products & full-stack apps" },
@@ -57,20 +51,6 @@ export default function AboutPage() {
           </dl>
         </aside>
       </div>
-
-      <section className="mt-20 rounded-2xl bg-secondary p-8">
-        <h2 className="font-serif text-3xl font-bold">My Journey</h2>
-        <ol className="mt-8 space-y-8 border-l-2 border-accent pl-8">
-          {timeline.map((item) => (
-            <li key={item.year} className="relative">
-              <span className="absolute top-1.5 -left-[41px] h-4 w-4 rounded-full border-4 border-secondary bg-accent" />
-              <p className="text-sm font-semibold text-ink-soft">{item.year}</p>
-              <h3 className="mt-1 text-xl font-semibold">{item.title}</h3>
-              <p className="mt-1 text-ink-soft">{item.text}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
     </>
   );
 }
