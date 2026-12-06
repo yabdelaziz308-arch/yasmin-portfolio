@@ -71,17 +71,17 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={sending}
-        className="w-full rounded-full bg-accent px-6 py-3 font-semibold text-ink transition hover:bg-accent/75 disabled:cursor-wait disabled:opacity-70"
+        className="w-full rounded-full bg-accent px-6 py-3 font-semibold text-ink transition hover:bg-accent-hover disabled:cursor-wait disabled:opacity-70"
       >
         {sending ? "Sending…" : "Send message"}
       </button>
 
       <div aria-live="polite" className="min-h-6 text-center text-sm font-medium">
         {status.state === "sent" && (
-          <p className="text-ink">✓ Thank you! Your message has been sent — I&apos;ll get back to you soon.</p>
+          <p className="text-emerald-300">✓ Thank you! Your message has been sent — I&apos;ll get back to you soon.</p>
         )}
         {status.state === "error" && (
-          <p className="text-red-800">
+          <p className="text-red-300">
             {status.message}{" "}
             <a href={`mailto:${site.email}`} className="underline">
               {site.email}

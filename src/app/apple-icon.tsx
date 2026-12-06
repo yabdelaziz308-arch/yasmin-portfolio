@@ -14,13 +14,14 @@ export default function AppleIcon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#000",
-          color: "#add8e6",
+          background: "#101828",
+          backgroundImage: "radial-gradient(circle, rgba(99,102,241,0.45) 0%, rgba(16,24,40,0) 70%)",
+          color: "#f8fafc",
           fontSize: 92,
           fontWeight: 700,
           fontStyle: "italic",
           fontFamily: "serif",
-          textShadow: "0 0 18px rgba(173,216,230,0.8)",
+          textShadow: "0 0 18px rgba(165,180,252,0.8)",
         }}
       >
         YA

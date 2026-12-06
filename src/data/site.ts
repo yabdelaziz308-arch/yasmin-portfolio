@@ -3,9 +3,9 @@
 export const site = {
   name: "Yasmin Abdelaziz",
   firstName: "Yasmin",
-  role: "AI Builder | AI Product Designer",
+  role: "AI Builder | AI Product Designer | Full-Stack Developer",
   tagline:
-    "AI Builder and AI Product Designer based in Mansoura & Cairo, Egypt. Explore my projects, skills and ways to get in touch.",
+    "AI Builder, AI Product Designer and Full-Stack Developer based in Mansoura & Cairo, Egypt. Explore my projects, skills and ways to get in touch.",
   location: "Mansoura & Cairo, Egypt",
   email: "yabdelaziz308@gmail.com",
   socials: [

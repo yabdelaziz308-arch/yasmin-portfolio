@@ -42,7 +42,7 @@ export default function HomePage() {
             </div>
             <Link
               href="/skills"
-              className="mt-6 inline-block text-sm font-semibold underline-offset-4 hover:underline hover:decoration-accent hover:decoration-2"
+              className="mt-6 inline-block text-sm font-semibold underline-offset-4 hover:underline hover:decoration-glow hover:decoration-2"
             >
               All skills →
             </Link>
@@ -59,7 +59,7 @@ export default function HomePage() {
           </div>
           <Link
             href="/projects"
-            className="hidden font-semibold underline-offset-4 hover:underline hover:decoration-accent hover:decoration-2 sm:block"
+            className="hidden font-semibold underline-offset-4 hover:underline hover:decoration-glow hover:decoration-2 sm:block"
           >
             All projects →
           </Link>
@@ -85,7 +85,7 @@ export default function HomePage() {
         </p>
         <Link
           href="/contact"
-          className="mt-8 inline-block rounded-full bg-accent px-8 py-3 font-semibold text-ink transition hover:bg-accent/75"
+          className="mt-8 inline-block rounded-full bg-accent px-8 py-3 font-semibold text-ink transition hover:bg-accent-hover"
         >
           Contact me
         </Link>

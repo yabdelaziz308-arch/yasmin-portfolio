@@ -14,7 +14,7 @@ export default function Footer() {
                 href={s.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-medium underline-offset-4 hover:text-ink hover:underline hover:decoration-accent hover:decoration-2"
+                className="font-medium underline-offset-4 hover:text-ink hover:underline hover:decoration-glow hover:decoration-2"
               >
                 {s.label}
               </a>

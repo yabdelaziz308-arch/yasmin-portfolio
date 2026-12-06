@@ -1,25 +1,29 @@
 @import "tailwindcss";
 
 /*
-  60-30-10 colour rule
-  - primary   (60%) #696969 dim grey     page background, the dominant colour
-  - secondary (30%) #D3D3D3 light grey   header, footer, cards, panels
-  - accent    (10%) #000000 black        buttons, active states, highlights only
-
-  Text colour adapts to the surface it sits on (see "surface text" below):
-  - on primary / accent  → ink #FFFFFF, ink-soft #ECECEC
-  - on secondary         → ink #1A1A1A, ink-soft #4A4A4A
-  So `text-ink` / `text-ink-soft` always mean "readable text for this surface".
+  Modern AI Designer palette (dark)
+  - primary   #101828 deep navy        page background
+  - secondary #1D2939 slate            header, footer, cards, panels
+  - accent    #6366F1 indigo           buttons, active states, bars, borders
+  - glow      #A5B4FC soft lavender    secondary accent: accent-coloured TEXT,
+                                       glows and highlights (indigo text on navy
+                                       is below 4.5:1, lavender is ~9:1)
+  - ink       #F8FAFC                  main text;  ink-soft #CBD5E1 secondary text
 
   To swap roles, change the hex values below — every page follows.
 */
 @theme {
-  --color-primary: #696969;
-  --color-secondary: #d3d3d3;
-  --color-accent: #000000;
-  --color-ink: #ffffff;
-  --color-ink-soft: #ececec;
-  --color-glow: #add8e6; /* LightBlue — hero radiant glow only */
+  --color-primary: #101828;
+  --color-secondary: #1d2939;
+  --color-accent: #6366f1;
+  --color-accent-hover: #4f46e5;
+  --color-ink: #f8fafc;
+  --color-ink-soft: #cbd5e1;
+  --color-glow: #a5b4fc;
+
+  /* shadows tuned for a dark UI: a hairline edge + soft depth */
+  --shadow-sm: 0 0 0 1px rgb(255 255 255 / 0.06), 0 10px 30px -12px rgb(0 0 0 / 0.5);
+  --shadow-md: 0 0 0 1px rgb(165 180 252 / 0.25), 0 18px 40px -14px rgb(99 102 241 / 0.45);
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
@@ -35,37 +39,43 @@ body {
   color: var(--color-ink);
 }
 
-/* ---------- Surface text: light text on dark surfaces, dark text on light ones ---------- */
+/* ---------- Surfaces: every surface is dark, so text is always light ---------- */
 @layer base {
   /* attribute selectors (not :where) so these outrank preflight's `a { color: inherit }`;
      still in the base layer, so explicit text-* utilities win */
-  [class~="bg-secondary"], [class~="bg-secondary/95"], [class~="bg-secondary/80"], [class~="bg-secondary/70"] {
-    --color-ink: #1a1a1a;
-    --color-ink-soft: #4a4a4a;
+  [class~="bg-secondary"], [class~="bg-secondary/95"], [class~="bg-secondary/80"], [class~="bg-secondary/70"],
+  [class~="bg-primary"], [class~="bg-primary/60"] {
     color: var(--color-ink);
   }
-  [class~="bg-primary"], [class~="bg-primary/60"], [class~="bg-accent"] {
+  /* cards get a hairline edge so they read as layers on the navy background */
+  [class~="bg-secondary"] {
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06), 0 10px 30px -12px rgb(0 0 0 / 0.5);
+  }
+  /* pills/inputs sitting on cards */
+  [class~="bg-primary"] {
+    box-shadow: inset 0 0 0 1px rgb(165 180 252 / 0.14);
+  }
+  [class~="bg-accent"] {
     --color-ink: #ffffff;
-    --color-ink-soft: #ececec;
-    color: var(--color-ink);
+    color: #ffffff;
   }
 }
 
 /* ---------- Neon hero (NeonHero.tsx) — one 6.3s cycle, looping ----------
-   Sits directly on the dim-grey page background:
-   lit  = black lettering with a light-blue (#ADD8E6) radiant halo
-   dim  = dark grey lettering, like a switched-off tube (still legible)
-   --glow-core is a paler blue for the tight inner glow layer.            */
+   Sits directly on the navy page background:
+   lit  = near-white lettering with an indigo (#6366F1) radiant halo
+   dim  = slate lettering, like a switched-off tube (still legible)
+   --glow-core is the lavender (#A5B4FC) tight inner glow layer.          */
 :root {
-  --glow: 173 216 230;      /* LightBlue #ADD8E6 */
-  --glow-core: 214 238 246; /* #D6EEF6 */
+  --glow: 99 102 241;       /* indigo #6366F1 */
+  --glow-core: 165 180 252; /* lavender #A5B4FC */
 }
 .neon-text {
-  color: #3a3a3a;
+  color: #94a3b8;
   animation: neon-flicker 6.3s infinite;
 }
 .neon-squiggle {
-  color: #000000;
+  color: #a5b4fc;
   filter: drop-shadow(0 0 3px rgb(var(--glow-core))) drop-shadow(0 0 10px rgb(var(--glow) / 0.9));
 }
 .neon-squiggle path {
@@ -85,17 +95,17 @@ body {
 }
 
 @keyframes neon-flicker {
-  0%, 4% { color: #3a3a3a; text-shadow: none; }
-  6%, 15% { color: #000; text-shadow: 0 0 6px rgb(var(--glow-core)), 0 0 16px rgb(var(--glow)), 0 0 34px rgb(var(--glow) / 0.85), 0 0 60px rgb(var(--glow) / 0.6); }
-  16.5% { color: #3a3a3a; text-shadow: none; }
-  18% { color: #000; text-shadow: 0 0 6px rgb(var(--glow-core)), 0 0 16px rgb(var(--glow)), 0 0 34px rgb(var(--glow) / 0.85); }
-  19.5% { color: #3a3a3a; text-shadow: none; }
-  21% { color: #000; text-shadow: 0 0 6px rgb(var(--glow-core)), 0 0 16px rgb(var(--glow)), 0 0 34px rgb(var(--glow) / 0.85); }
-  22.5% { color: #2a2a2a; text-shadow: 0 0 10px rgb(var(--glow) / 0.5); }
-  24%, 88% { color: #000; text-shadow: 0 0 6px rgb(var(--glow-core)), 0 0 16px rgb(var(--glow)), 0 0 34px rgb(var(--glow) / 0.85), 0 0 60px rgb(var(--glow) / 0.6); }
-  89.5% { color: #2a2a2a; text-shadow: 0 0 10px rgb(var(--glow) / 0.5); }
-  91%, 96% { color: #000; text-shadow: 0 0 6px rgb(var(--glow-core)), 0 0 16px rgb(var(--glow)), 0 0 34px rgb(var(--glow) / 0.85), 0 0 60px rgb(var(--glow) / 0.6); }
-  100% { color: #3a3a3a; text-shadow: none; }
+  0%, 4% { color: #94a3b8; text-shadow: none; }
+  6%, 15% { color: #f8fafc; text-shadow: 0 0 4px rgb(var(--glow-core) / 0.9), 0 0 14px rgb(var(--glow)), 0 0 30px rgb(var(--glow) / 0.75), 0 0 56px rgb(var(--glow) / 0.5); }
+  16.5% { color: #94a3b8; text-shadow: none; }
+  18% { color: #f8fafc; text-shadow: 0 0 4px rgb(var(--glow-core) / 0.9), 0 0 14px rgb(var(--glow)), 0 0 30px rgb(var(--glow) / 0.75); }
+  19.5% { color: #94a3b8; text-shadow: none; }
+  21% { color: #f8fafc; text-shadow: 0 0 4px rgb(var(--glow-core) / 0.9), 0 0 14px rgb(var(--glow)), 0 0 30px rgb(var(--glow) / 0.75); }
+  22.5% { color: #cbd5e1; text-shadow: 0 0 10px rgb(var(--glow) / 0.5); }
+  24%, 88% { color: #f8fafc; text-shadow: 0 0 4px rgb(var(--glow-core) / 0.9), 0 0 14px rgb(var(--glow)), 0 0 30px rgb(var(--glow) / 0.75), 0 0 56px rgb(var(--glow) / 0.5); }
+  89.5% { color: #cbd5e1; text-shadow: 0 0 10px rgb(var(--glow) / 0.5); }
+  91%, 96% { color: #f8fafc; text-shadow: 0 0 4px rgb(var(--glow-core) / 0.9), 0 0 14px rgb(var(--glow)), 0 0 30px rgb(var(--glow) / 0.75), 0 0 56px rgb(var(--glow) / 0.5); }
+  100% { color: #94a3b8; text-shadow: none; }
 }
 
 /* squiggle draws on, holds, then erases forward */
@@ -107,16 +117,16 @@ body {
 }
 
 @keyframes neon-pulse {
-  0%, 30%, 88%, 100% { text-shadow: 0 0 6px rgb(var(--glow-core) / 0.8), 0 0 12px rgb(var(--glow) / 0.5); }
-  43%, 75% { text-shadow: 0 0 8px rgb(var(--glow-core)), 0 0 20px rgb(var(--glow)), 0 0 36px rgb(var(--glow) / 0.85); }
+  0%, 30%, 88%, 100% { text-shadow: 0 0 8px rgb(var(--glow) / 0.45); }
+  43%, 75% { text-shadow: 0 0 6px rgb(var(--glow-core) / 0.6), 0 0 18px rgb(var(--glow) / 0.8); }
 }
 
 @keyframes neon-button-pulse {
   0%, 30%, 88%, 100% {
-    box-shadow: 0 0 6px rgb(var(--glow) / 0.75), 0 0 14px rgb(var(--glow) / 0.5);
+    box-shadow: 0 0 10px rgb(var(--glow) / 0.35);
   }
   43%, 75% {
-    box-shadow: 0 0 8px rgb(var(--glow-core)), 0 0 26px rgb(var(--glow)), 0 0 44px rgb(var(--glow) / 0.8);
+    box-shadow: 0 0 6px rgb(var(--glow-core) / 0.5), 0 0 24px rgb(var(--glow) / 0.7);
   }
 }
 
@@ -133,7 +143,7 @@ body {
   position: absolute;
   border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%;
   filter: blur(32px);
-  opacity: 0.7;
+  opacity: 0.35;
   animation:
     orb-morph 12s ease-in-out infinite,
     orb-pulse 6s ease-in-out infinite;
@@ -153,8 +163,8 @@ body {
   }
 }
 @keyframes orb-pulse {
-  0%, 100% { opacity: 0.55; filter: blur(28px); }
-  50% { opacity: 0.95; filter: blur(48px); }
+  0%, 100% { opacity: 0.25; filter: blur(32px); }
+  50% { opacity: 0.5; filter: blur(52px); }
 }
 
 /* hero photo melts into the page at the bottom */
@@ -190,15 +200,15 @@ body {
   }
   .neon-text {
     animation: none;
-    color: #000;
-    text-shadow: 0 0 6px rgb(var(--glow-core)), 0 0 16px rgb(var(--glow)), 0 0 34px rgb(var(--glow) / 0.85);
+    color: #f8fafc;
+    text-shadow: 0 0 4px rgb(var(--glow-core) / 0.9), 0 0 14px rgb(var(--glow)), 0 0 30px rgb(var(--glow) / 0.75);
   }
   .neon-squiggle path { animation: none; stroke-dashoffset: 0; }
   .neon-glow { animation: none; }
   .neon-button,
   .neon-button-soft {
     animation: none;
-    box-shadow: 0 0 8px rgb(var(--glow-core)), 0 0 20px rgb(var(--glow) / 0.8);
+    box-shadow: 0 0 6px rgb(var(--glow-core) / 0.5), 0 0 20px rgb(var(--glow) / 0.6);
   }
 }
 

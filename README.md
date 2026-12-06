@@ -13,16 +13,17 @@ Personal portfolio website built with **Next.js**, **React**, **TypeScript** and
 | `/projects/[slug]` | Project Details |
 | `/contact` | Contact |
 
-## Colour palette — 60-30-10 rule
+## Colour palette — Modern AI Designer (dark)
 
-| Share | Token | Hex | Used for |
-| --- | --- | --- | --- |
-| 60% | `primary` | `#696969` (dim grey) | Page background |
-| 30% | `secondary` | `#D3D3D3` (light grey) | Header, footer, cards, panels |
-| 10% | `accent` | `#000000` (black) | Buttons, active nav, skill bars, highlights |
-| — | `ink` / `ink-soft` | adapts to the surface | White / `#ECECEC` on dim grey and black; `#1A1A1A` / `#4A4A4A` on light grey |
+| Token | Hex | Used for |
+| --- | --- | --- |
+| `primary` | `#101828` (deep navy) | Page background |
+| `secondary` | `#1D2939` (slate) | Header, footer, cards, panels |
+| `accent` | `#6366F1` (indigo) | Buttons, active nav, skill bars, borders (`accent-hover` `#4F46E5` on hover) |
+| `glow` | `#A5B4FC` (lavender) | Secondary accent: highlighted text, glows, underlines |
+| `ink` / `ink-soft` | `#F8FAFC` / `#CBD5E1` | Main / secondary text |
 
-Defined in [`src/app/globals.css`](src/app/globals.css) and used as Tailwind classes, e.g. `bg-primary`, `bg-secondary`, `bg-accent`, `text-ink`. To swap which colour plays which role, change the three hex values there.
+Defined in [`src/app/globals.css`](src/app/globals.css) and used as Tailwind classes, e.g. `bg-primary`, `bg-secondary`, `bg-accent`, `text-glow`, `text-ink`. Indigo is not used for small text on navy (contrast is below 4.5:1); lavender is used instead.
 
 ## Editing content
 

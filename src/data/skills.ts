@@ -38,8 +38,10 @@ export const skillGroups: SkillGroup[] = [
   {
     category: "Full-Stack",
     skills: [
-      { name: "React", level: "Advanced" },
+      { name: "Python", level: "Intermediate" },
+      { name: "JavaScript", level: "Advanced" },
       { name: "TypeScript", level: "Advanced" },
+      { name: "React", level: "Advanced" },
       { name: "Next.js", level: "Advanced" },
       { name: "Tailwind CSS", level: "Advanced" },
       { name: "Electron", level: "Intermediate" },

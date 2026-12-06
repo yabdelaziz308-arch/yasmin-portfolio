@@ -42,7 +42,7 @@ export default async function ProjectDetailsPage({ params }: Props) {
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-full bg-accent px-6 py-2.5 font-semibold text-ink transition hover:bg-accent/75"
+                className="rounded-full bg-accent px-6 py-2.5 font-semibold text-ink transition hover:bg-accent-hover"
               >
                 Live demo ↗
               </a>
@@ -52,7 +52,7 @@ export default async function ProjectDetailsPage({ params }: Props) {
                 href={project.repoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-full border-2 border-ink px-6 py-2.5 font-semibold transition hover:bg-white/50"
+                className="rounded-full border-2 border-glow/50 px-6 py-2.5 font-semibold transition hover:border-glow hover:bg-accent/20"
               >
                 Source on GitHub ↗
               </a>
@@ -98,7 +98,7 @@ export default async function ProjectDetailsPage({ params }: Props) {
           <p className="text-sm text-ink-soft">Next project</p>
           <Link
             href={`/projects/${next.slug}`}
-            className="font-serif text-2xl font-semibold underline-offset-4 hover:underline hover:decoration-accent"
+            className="font-serif text-2xl font-semibold underline-offset-4 hover:underline hover:decoration-glow"
           >
             {next.title} →
           </Link>

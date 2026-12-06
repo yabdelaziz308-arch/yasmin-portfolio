@@ -25,8 +25,8 @@ export default function AboutPage() {
       <div className="grid gap-12 lg:grid-cols-[1.5fr_1fr]">
         <div className="space-y-5 text-lg leading-relaxed text-ink-soft">
           <p>
-            Hi! I&apos;m <strong className="text-ink">{site.name}</strong>, an AI builder and AI product
-            designer who enjoys turning ideas into clean, useful products.
+            Hi! I&apos;m <strong className="text-ink">{site.name}</strong>, an AI builder, AI product
+            designer and full-stack developer who enjoys turning ideas into clean, useful products.
           </p>
           <p>
             I love the moment where good design and solid engineering meet. I care about the small
@@ -39,7 +39,7 @@ export default function AboutPage() {
           </p>
           <Link
             href="/skills"
-            className="inline-block rounded-full bg-accent px-7 py-3 text-base font-semibold text-ink transition hover:bg-accent/75"
+            className="inline-block rounded-full bg-accent px-7 py-3 text-base font-semibold text-ink transition hover:bg-accent-hover"
           >
             See my skills →
           </Link>

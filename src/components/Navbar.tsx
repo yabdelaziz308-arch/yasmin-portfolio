@@ -22,7 +22,7 @@ export default function Navbar() {
           onClick={() => setOpen(false)}
         >
           {site.name}
-          <span className="text-accent">.</span>
+          <span className="text-glow">.</span>
         </Link>
 
         <button
@@ -43,7 +43,7 @@ export default function Navbar() {
                 className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${
                   isActive(pathname, link.href)
                     ? "bg-accent text-ink"
-                    : "text-ink-soft hover:bg-white/50 hover:text-ink"
+                    : "text-ink-soft hover:bg-white/10 hover:text-ink"
                 }`}
               >
                 {link.label}
@@ -61,7 +61,7 @@ export default function Navbar() {
                 href={link.href}
                 onClick={() => setOpen(false)}
                 className={`mt-2 block rounded-lg px-4 py-2 font-medium ${
-                  isActive(pathname, link.href) ? "bg-accent text-ink" : "hover:bg-white/50"
+                  isActive(pathname, link.href) ? "bg-accent text-ink" : "hover:bg-white/10"
                 }`}
               >
                 {link.label}

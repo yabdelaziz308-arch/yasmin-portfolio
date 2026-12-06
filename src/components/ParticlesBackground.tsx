@@ -45,15 +45,16 @@ export default function ParticlesBackground() {
     const alphaScale = subtle ? 0.3 : 1;
     const countScale = subtle ? 0.5 : 1;
 
-    // [colour, min opacity, max opacity] — weighted towards light grey,
-    // with a few faint black particles as the accent.
-    const secondary = cssVar("--color-secondary", "#d3d3d3");
-    const accent = cssVar("--color-accent", "#000000");
+    // [colour, min opacity, max opacity] — mostly soft lavender and white,
+    // with a few indigo particles as the accent.
+    const glow = cssVar("--color-glow", "#a5b4fc");
+    const ink = cssVar("--color-ink", "#f8fafc");
+    const accent = cssVar("--color-accent", "#6366f1");
     const palette: [string, number, number][] = [
-      [secondary, 0.7, 1],
-      [secondary, 0.7, 1],
-      [secondary, 0.7, 1],
-      [accent, 0.1, 0.25],
+      [glow, 0.35, 0.7],
+      [glow, 0.35, 0.7],
+      [ink, 0.15, 0.35],
+      [accent, 0.4, 0.75],
     ];
     const kinds: Kind[] = ["dot", "dot", "ring", "stroke"];
     const rand = (min: number, max: number) => min + Math.random() * (max - min);

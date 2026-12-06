@@ -11,7 +11,7 @@ export default function ProjectCard({ project }: { project: Project }) {
         <span>{project.year}</span>
         <span className="rounded-full bg-primary px-2.5 py-1">{project.category}</span>
       </div>
-      <h3 className="font-serif text-2xl font-semibold group-hover:underline group-hover:decoration-accent">
+      <h3 className="font-serif text-2xl font-semibold group-hover:underline group-hover:decoration-glow">
         {project.title}
       </h3>
       <p className="mt-3 flex-1 text-ink-soft">{project.summary}</p>

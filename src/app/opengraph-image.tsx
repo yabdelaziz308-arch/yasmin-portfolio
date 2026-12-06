@@ -4,7 +4,7 @@ import { ImageResponse } from "next/og";
 import { site } from "@/data/site";
 
 // Link-preview card shown when the site is shared (LinkedIn, WhatsApp, X, Slack…).
-// Generated once at build time.
+// Generated once at build time. Colours follow the site palette in globals.css.
 export const alt = `${site.name} — ${site.role}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
@@ -20,12 +20,12 @@ export default async function OpengraphImage() {
           width: "100%",
           height: "100%",
           display: "flex",
-          background: "#696969",
+          background: "#101828",
           position: "relative",
           fontFamily: "sans-serif",
         }}
       >
-        {/* light-blue radiant glow */}
+        {/* indigo radiant glow */}
         <div
           style={{
             position: "absolute",
@@ -34,7 +34,7 @@ export default async function OpengraphImage() {
             width: 520,
             height: 520,
             borderRadius: 9999,
-            backgroundImage: "radial-gradient(circle, rgba(214,238,246,0.95) 0%, rgba(173,216,230,0.6) 45%, rgba(105,105,105,0) 72%)",
+            backgroundImage: "radial-gradient(circle, rgba(165,180,252,0.55) 0%, rgba(99,102,241,0.35) 45%, rgba(16,24,40,0) 72%)",
           }}
         />
 
@@ -52,8 +52,9 @@ export default async function OpengraphImage() {
             style={{
               display: "flex",
               alignSelf: "flex-start",
-              background: "#add8e6",
-              color: "#000",
+              background: "rgba(99,102,241,0.18)",
+              border: "2px solid rgba(165,180,252,0.5)",
+              color: "#a5b4fc",
               fontSize: 24,
               fontWeight: 700,
               letterSpacing: 6,
@@ -70,9 +71,9 @@ export default async function OpengraphImage() {
               fontWeight: 700,
               fontStyle: "italic",
               fontFamily: "serif",
-              color: "#000",
+              color: "#f8fafc",
               lineHeight: 1.05,
-              textShadow: "0 0 18px rgba(214,238,246,1), 0 0 40px rgba(173,216,230,0.9)",
+              textShadow: "0 0 18px rgba(99,102,241,0.9), 0 0 40px rgba(99,102,241,0.6)",
             }}
           >
             {site.name}
@@ -80,11 +81,12 @@ export default async function OpengraphImage() {
           <div
             style={{
               marginTop: 28,
-              fontSize: 30,
+              fontSize: 26,
               fontWeight: 700,
-              letterSpacing: 5,
-              color: "#000",
+              letterSpacing: 4,
+              color: "#a5b4fc",
               textTransform: "uppercase",
+              lineHeight: 1.4,
             }}
           >
             {site.role}
@@ -93,7 +95,7 @@ export default async function OpengraphImage() {
             <div
               style={{
                 display: "flex",
-                background: "#000",
+                background: "#6366f1",
                 color: "#fff",
                 fontSize: 24,
                 fontWeight: 600,
@@ -106,11 +108,12 @@ export default async function OpengraphImage() {
             <div
               style={{
                 display: "flex",
-                background: "#d3d3d3",
-                color: "#000",
+                background: "#1d2939",
+                border: "2px solid rgba(165,180,252,0.5)",
+                color: "#f8fafc",
                 fontSize: 24,
                 fontWeight: 600,
-                padding: "14px 32px",
+                padding: "12px 30px",
                 borderRadius: 9999,
               }}
             >

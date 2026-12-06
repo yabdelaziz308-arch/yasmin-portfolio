@@ -52,14 +52,14 @@ export default function Jellyfish({ className = "" }: { className?: string }) {
     <svg ref={svgRef} viewBox="0 0 200 250" className={className} aria-hidden="true">
       <defs>
         <radialGradient id="jf-bell" cx="45%" cy="35%" r="70%">
-          <stop offset="0%" stopColor="#ffffff" />
-          <stop offset="55%" stopColor="#f2f2f2" />
-          <stop offset="100%" stopColor="#bdbdbd" />
+          <stop offset="0%" stopColor="#eef2ff" />
+          <stop offset="55%" stopColor="#a5b4fc" />
+          <stop offset="100%" stopColor="#6366f1" />
         </radialGradient>
         <linearGradient id="jf-tentacle" x1="0" y1="100" x2="0" y2="245" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#000" stopOpacity="0.85" />
-          <stop offset="60%" stopColor="#4a4a4a" stopOpacity="0.5" />
-          <stop offset="100%" stopColor="#4a4a4a" stopOpacity="0" />
+          <stop offset="0%" stopColor="#a5b4fc" stopOpacity="0.9" />
+          <stop offset="60%" stopColor="#6366f1" stopOpacity="0.5" />
+          <stop offset="100%" stopColor="#6366f1" stopOpacity="0" />
         </linearGradient>
         <filter id="jf-blur" x="-50%" y="-50%" width="200%" height="200%">
           <feGaussianBlur stdDeviation="14" />
@@ -68,7 +68,7 @@ export default function Jellyfish({ className = "" }: { className?: string }) {
 
       {/* drifting bubbles */}
       {BUBBLES.map((b, i) => (
-        <circle key={i} cx={b.cx} cy="240" r={b.r} fill="#fff" stroke="#000" strokeOpacity="0.3" opacity="0">
+        <circle key={i} cx={b.cx} cy="240" r={b.r} fill="#a5b4fc" stroke="#eef2ff" strokeOpacity="0.4" opacity="0">
           <animate attributeName="cy" values="240;20" dur={b.dur} begin={b.begin} repeatCount="indefinite" />
           <animate attributeName="opacity" values="0;0.9;0.9;0" keyTimes="0;0.15;0.8;1" dur={b.dur} begin={b.begin} repeatCount="indefinite" />
         </circle>
@@ -76,7 +76,7 @@ export default function Jellyfish({ className = "" }: { className?: string }) {
 
       <g className="jelly-swim">
         {/* pulsing glow */}
-        <ellipse cx="100" cy="78" rx="72" ry="50" fill="#fff" filter="url(#jf-blur)" opacity="0.5">
+        <ellipse cx="100" cy="78" rx="72" ry="50" fill="#6366f1" filter="url(#jf-blur)" opacity="0.5">
           <animate attributeName="opacity" values="0.35;0.8;0.35" keyTimes="0;0.3;1" dur="3s" repeatCount="indefinite" />
         </ellipse>
 
@@ -89,13 +89,13 @@ export default function Jellyfish({ className = "" }: { className?: string }) {
 
         {/* frilly oral arms */}
         {ARMS.map(([a, b, begin], i) => (
-          <path key={i} d={a} fill="none" stroke="#000" strokeOpacity="0.35" strokeWidth="6" strokeLinecap="round">
+          <path key={i} d={a} fill="none" stroke="#a5b4fc" strokeOpacity="0.45" strokeWidth="6" strokeLinecap="round">
             <animate attributeName="d" values={`${a};${b};${a}`} dur="2.4s" begin={begin} repeatCount="indefinite" {...WAVE} />
           </path>
         ))}
 
         {/* morphing bell */}
-        <path d={BELL_RELAXED} fill="url(#jf-bell)" stroke="#000" strokeOpacity="0.75" strokeWidth="1.75" strokeLinejoin="round">
+        <path d={BELL_RELAXED} fill="url(#jf-bell)" stroke="#eef2ff" strokeOpacity="0.6" strokeWidth="1.75" strokeLinejoin="round">
           <animate
             attributeName="d"
             values={`${BELL_RELAXED};${BELL_CONTRACTED};${BELL_RELAXED}`}
