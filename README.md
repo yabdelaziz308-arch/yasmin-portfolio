@@ -18,11 +18,11 @@ Personal portfolio website built with **Next.js**, **React**, **TypeScript** and
 | --- | --- | --- |
 | `primary` | `#101828` (deep navy) | Page background |
 | `secondary` | `#1D2939` (slate) | Header, footer, cards, panels |
-| `accent` | `#6366F1` (indigo) | Buttons, active nav, skill bars, borders (`accent-hover` `#4F46E5` on hover) |
-| `glow` | `#A5B4FC` (lavender) | Secondary accent: highlighted text, glows, underlines |
+| `accent` | `#3B82F6` (blue) | Buttons, active nav, skill bars, borders (`accent-hover` `#2563EB` on hover) |
+| `glow` | `#93C5FD` (light blue) | Secondary accent: highlighted text, glows, underlines |
 | `ink` / `ink-soft` | `#F8FAFC` / `#CBD5E1` | Main / secondary text |
 
-Defined in [`src/app/globals.css`](src/app/globals.css) and used as Tailwind classes, e.g. `bg-primary`, `bg-secondary`, `bg-accent`, `text-glow`, `text-ink`. Indigo is not used for small text on navy (contrast is below 4.5:1); lavender is used instead.
+Defined in [`src/app/globals.css`](src/app/globals.css) and used as Tailwind classes, e.g. `bg-primary`, `bg-secondary`, `bg-accent`, `text-glow`, `text-ink`. Small accent-coloured text uses light blue rather than blue, because it reads more clearly on navy.
 
 ## Editing content
 

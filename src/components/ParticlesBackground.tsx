@@ -45,11 +45,11 @@ export default function ParticlesBackground() {
     const alphaScale = subtle ? 0.3 : 1;
     const countScale = subtle ? 0.5 : 1;
 
-    // [colour, min opacity, max opacity] — mostly soft lavender and white,
-    // with a few indigo particles as the accent.
-    const glow = cssVar("--color-glow", "#a5b4fc");
+    // [colour, min opacity, max opacity] — mostly soft light blue and white,
+    // with a few blue particles as the accent.
+    const glow = cssVar("--color-glow", "#93c5fd");
     const ink = cssVar("--color-ink", "#f8fafc");
-    const accent = cssVar("--color-accent", "#6366f1");
+    const accent = cssVar("--color-accent", "#3b82f6");
     const palette: [string, number, number][] = [
       [glow, 0.35, 0.7],
       [glow, 0.35, 0.7],

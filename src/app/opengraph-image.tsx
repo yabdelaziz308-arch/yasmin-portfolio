@@ -25,7 +25,7 @@ export default async function OpengraphImage() {
           fontFamily: "sans-serif",
         }}
       >
-        {/* indigo radiant glow */}
+        {/* blue radiant glow */}
         <div
           style={{
             position: "absolute",
@@ -34,7 +34,7 @@ export default async function OpengraphImage() {
             width: 520,
             height: 520,
             borderRadius: 9999,
-            backgroundImage: "radial-gradient(circle, rgba(165,180,252,0.55) 0%, rgba(99,102,241,0.35) 45%, rgba(16,24,40,0) 72%)",
+            backgroundImage: "radial-gradient(circle, rgba(147,197,253,0.55) 0%, rgba(59,130,246,0.35) 45%, rgba(16,24,40,0) 72%)",
           }}
         />
 
@@ -52,9 +52,9 @@ export default async function OpengraphImage() {
             style={{
               display: "flex",
               alignSelf: "flex-start",
-              background: "rgba(99,102,241,0.18)",
-              border: "2px solid rgba(165,180,252,0.5)",
-              color: "#a5b4fc",
+              background: "rgba(59,130,246,0.18)",
+              border: "2px solid rgba(147,197,253,0.5)",
+              color: "#93c5fd",
               fontSize: 24,
               fontWeight: 700,
               letterSpacing: 6,
@@ -73,7 +73,7 @@ export default async function OpengraphImage() {
               fontFamily: "serif",
               color: "#f8fafc",
               lineHeight: 1.05,
-              textShadow: "0 0 18px rgba(99,102,241,0.9), 0 0 40px rgba(99,102,241,0.6)",
+              textShadow: "0 0 18px rgba(59,130,246,0.9), 0 0 40px rgba(59,130,246,0.6)",
             }}
           >
             {site.name}
@@ -84,7 +84,7 @@ export default async function OpengraphImage() {
               fontSize: 26,
               fontWeight: 700,
               letterSpacing: 4,
-              color: "#a5b4fc",
+              color: "#93c5fd",
               textTransform: "uppercase",
               lineHeight: 1.4,
             }}
@@ -95,7 +95,7 @@ export default async function OpengraphImage() {
             <div
               style={{
                 display: "flex",
-                background: "#6366f1",
+                background: "#3b82f6",
                 color: "#fff",
                 fontSize: 24,
                 fontWeight: 600,
@@ -109,7 +109,7 @@ export default async function OpengraphImage() {
               style={{
                 display: "flex",
                 background: "#1d2939",
-                border: "2px solid rgba(165,180,252,0.5)",
+                border: "2px solid rgba(147,197,253,0.5)",
                 color: "#f8fafc",
                 fontSize: 24,
                 fontWeight: 600,

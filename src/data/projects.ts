@@ -88,7 +88,7 @@ export const projects: Project[] = [
     title: "Personal Portfolio",
     summary: "This website — built with Next.js, TypeScript and Tailwind CSS.",
     description: [
-      "My personal portfolio, designed around a dark navy, indigo and lavender palette, with an animated neon hero and floating particles.",
+      "My personal portfolio, designed around a dark navy, blue and light blue palette, with an animated neon hero and floating particles.",
     ],
     tech: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
     features: [

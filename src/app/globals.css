@@ -4,10 +4,10 @@
   Modern AI Designer palette (dark)
   - primary   #101828 deep navy        page background
   - secondary #1D2939 slate            header, footer, cards, panels
-  - accent    #6366F1 indigo           buttons, active states, bars, borders
-  - glow      #A5B4FC soft lavender    secondary accent: accent-coloured TEXT,
-                                       glows and highlights (indigo text on navy
-                                       is below 4.5:1, lavender is ~9:1)
+  - accent    #3B82F6 blue             buttons, active states, bars, borders
+  - glow      #93C5FD light blue       secondary accent: accent-coloured TEXT,
+                                       glows and highlights (light blue reads
+                                       better than blue for small text on navy)
   - ink       #F8FAFC                  main text;  ink-soft #CBD5E1 secondary text
 
   To swap roles, change the hex values below — every page follows.
@@ -15,15 +15,15 @@
 @theme {
   --color-primary: #101828;
   --color-secondary: #1d2939;
-  --color-accent: #6366f1;
-  --color-accent-hover: #4f46e5;
+  --color-accent: #3b82f6;
+  --color-accent-hover: #2563eb;
   --color-ink: #f8fafc;
   --color-ink-soft: #cbd5e1;
-  --color-glow: #a5b4fc;
+  --color-glow: #93c5fd;
 
   /* glass-card shadows: hairline edge + lit top edge + soft depth */
   --shadow-sm: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 0 0 1px rgb(255 255 255 / 0.08), 0 20px 40px -20px rgb(0 0 0 / 0.6);
-  --shadow-md: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 0 0 1px rgb(165 180 252 / 0.3), 0 24px 48px -18px rgb(99 102 241 / 0.4);
+  --shadow-md: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 0 0 1px rgb(147 197 253 / 0.3), 0 24px 48px -18px rgb(59 130 246 / 0.4);
 
   /* larger, softer corners on cards and panels */
   --radius-2xl: 1.5rem;
@@ -39,12 +39,12 @@ html {
   scroll-behavior: smooth;
 }
 
-/* navy page with a faint technical grid and soft indigo light at the top */
+/* navy page with a faint technical grid and soft blue light at the top */
 body {
   background-color: var(--color-primary);
   background-image:
-    radial-gradient(ellipse 80% 50% at 20% -10%, rgb(99 102 241 / 0.16), transparent 60%),
-    radial-gradient(ellipse 60% 40% at 90% 0%, rgb(165 180 252 / 0.08), transparent 60%),
+    radial-gradient(ellipse 80% 50% at 20% -10%, rgb(59 130 246 / 0.16), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 90% 0%, rgb(147 197 253 / 0.08), transparent 60%),
     linear-gradient(rgb(255 255 255 / 0.025) 1px, transparent 1px),
     linear-gradient(90deg, rgb(255 255 255 / 0.025) 1px, transparent 1px);
   background-size: 100% 100%, 100% 100%, 56px 56px, 56px 56px;
@@ -66,11 +66,11 @@ body {
   color: var(--color-glow);
 }
 
-/* footer card: slate glass that warms to indigo at the bottom-right */
+/* footer card: slate glass that warms to blue at the bottom-right */
 .footer-card {
   background-color: #1d2939;
   background-image:
-    radial-gradient(ellipse 60% 90% at 100% 100%, rgb(99 102 241 / 0.25), transparent 70%),
+    radial-gradient(ellipse 60% 90% at 100% 100%, rgb(59 130 246 / 0.25), transparent 70%),
     linear-gradient(180deg, rgb(255 255 255 / 0.05), transparent 50%);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 0 0 1px rgb(255 255 255 / 0.08);
 }
@@ -79,7 +79,7 @@ body {
 .hero-panel {
   background-color: rgb(29 41 57 / 0.55);
   background-image:
-    radial-gradient(ellipse 70% 80% at 0% 0%, rgb(99 102 241 / 0.22), transparent 60%),
+    radial-gradient(ellipse 70% 80% at 0% 0%, rgb(59 130 246 / 0.22), transparent 60%),
     linear-gradient(160deg, rgb(255 255 255 / 0.06), transparent 45%);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1), 0 0 0 1px rgb(255 255 255 / 0.08), 0 30px 60px -30px rgb(0 0 0 / 0.7);
   backdrop-filter: blur(12px);
@@ -108,17 +108,17 @@ body {
     background-image: linear-gradient(180deg, rgb(255 255 255 / 0.06), rgb(255 255 255 / 0) 55%);
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 0 0 1px rgb(255 255 255 / 0.08), 0 20px 40px -20px rgb(0 0 0 / 0.6);
   }
-  /* primary buttons and active states: indigo → lighter indigo gradient */
+  /* primary buttons and active states: blue → lighter blue gradient */
   a[class~="bg-accent"], button[class~="bg-accent"] {
-    background-image: linear-gradient(135deg, #6366f1, #818cf8);
-    box-shadow: 0 8px 24px -10px rgb(99 102 241 / 0.8), inset 0 1px 0 rgb(255 255 255 / 0.2);
+    background-image: linear-gradient(135deg, #3b82f6, #60a5fa);
+    box-shadow: 0 8px 24px -10px rgb(59 130 246 / 0.8), inset 0 1px 0 rgb(255 255 255 / 0.2);
   }
   a[class~="bg-accent"]:hover, button[class~="bg-accent"]:hover {
-    background-image: linear-gradient(135deg, #4f46e5, #6366f1);
+    background-image: linear-gradient(135deg, #2563eb, #3b82f6);
   }
   /* pills/inputs sitting on cards */
   [class~="bg-primary"] {
-    box-shadow: inset 0 0 0 1px rgb(165 180 252 / 0.14);
+    box-shadow: inset 0 0 0 1px rgb(147 197 253 / 0.14);
   }
   [class~="bg-accent"] {
     --color-ink: #ffffff;
@@ -128,19 +128,19 @@ body {
 
 /* ---------- Neon hero (NeonHero.tsx) — one 6.3s cycle, looping ----------
    Sits directly on the navy page background:
-   lit  = near-white lettering with an indigo (#6366F1) radiant halo
+   lit  = near-white lettering with an blue (#3B82F6) radiant halo
    dim  = slate lettering, like a switched-off tube (still legible)
-   --glow-core is the lavender (#A5B4FC) tight inner glow layer.          */
+   --glow-core is the light blue (#93C5FD) tight inner glow layer.          */
 :root {
-  --glow: 99 102 241;       /* indigo #6366F1 */
-  --glow-core: 165 180 252; /* lavender #A5B4FC */
+  --glow: 59 130 246;       /* blue #3B82F6 */
+  --glow-core: 147 197 253; /* light blue #93C5FD */
 }
 .neon-text {
   color: #94a3b8;
   animation: neon-flicker 6.3s infinite;
 }
 .neon-squiggle {
-  color: #a5b4fc;
+  color: #93c5fd;
   filter: drop-shadow(0 0 3px rgb(var(--glow-core))) drop-shadow(0 0 10px rgb(var(--glow) / 0.9));
 }
 .neon-squiggle path {

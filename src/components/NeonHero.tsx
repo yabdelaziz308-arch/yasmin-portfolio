@@ -6,7 +6,7 @@ import { site } from "@/data/site";
 
 /**
  * Neon-sign hero with Yasmin's cut-out photo as the frame's background.
- * The name flickers on with an indigo radiant halo, a squiggle draws itself
+ * The name flickers on with an blue radiant halo, a squiggle draws itself
  * underneath and erases, and the title + buttons glow in sync.
  * One 6.3s CSS cycle, looping (keyframes in globals.css). Text and buttons
  * always stay readable; motion stops when the visitor prefers reduced motion.
@@ -24,7 +24,7 @@ export default function NeonHero() {
         <span className="jelly-orb top-[30%] right-[6%] h-80 w-80 bg-accent sm:h-[26rem] sm:w-[26rem]" style={{ animationDelay: "-4s, -3s" }} />
         <span className="jelly-orb bottom-[4%] left-[30%] h-56 w-72 bg-glow/60" style={{ animationDelay: "-8s, -2s" }} />
         <span className="jelly-orb top-[18%] left-[38%] h-40 w-40 bg-glow" style={{ animationDelay: "-6s, -4.5s" }} />
-        <span className="jelly-orb top-[55%] left-[8%] h-32 w-40 bg-[#8b5cf6]/60" style={{ animationDelay: "-2s, -5s" }} />
+        <span className="jelly-orb top-[55%] left-[8%] h-32 w-40 bg-[#0ea5e9]/60" style={{ animationDelay: "-2s, -5s" }} />
       </div>
 
       {/* Background photo */}
@@ -43,7 +43,7 @@ export default function NeonHero() {
 
       {/* Neon content */}
       <div className="relative pb-10 text-center md:w-[58%] md:pb-0 md:text-left">
-        <p className="eyebrow">👋 Hi, I&apos;m</p>
+        <p className="eyebrow">Hi, I&apos;m</p>
 
         <h1 className="neon-text mt-4 font-script text-5xl leading-tight sm:text-6xl lg:text-7xl">
           {site.name}
