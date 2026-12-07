@@ -7,12 +7,11 @@ export default function Footer() {
   return (
     <footer className="mx-auto mt-24 w-full max-w-6xl px-4 pb-6 sm:px-6">
       <div className="footer-card rounded-3xl px-6 py-10 sm:px-10">
-        <div className="grid gap-10 md:grid-cols-[1.6fr_1fr_1fr]">
+        {/* link columns size to their content, so the email address never has to break */}
+        <div className="grid gap-10 md:grid-cols-[1fr_auto_auto] md:gap-x-14 lg:gap-x-24">
           <div>
             <p className="font-serif text-lg font-bold">{site.name}</p>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-ink-soft">{site.tagline}</p>
-            <p className="eyebrow mt-5">Based in</p>
-            <p className="mt-1 text-sm text-ink-soft">{site.location}</p>
           </div>
 
           <div>
@@ -39,7 +38,7 @@ export default function Footer() {
                 </li>
               ))}
               <li>
-                <a href={`mailto:${site.email}`} className={`${linkClass} break-all`}>
+                <a href={`mailto:${site.email}`} className={`${linkClass} whitespace-nowrap`}>
                   {site.email}
                 </a>
               </li>

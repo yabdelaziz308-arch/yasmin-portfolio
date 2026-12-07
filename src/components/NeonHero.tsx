@@ -23,14 +23,11 @@ export default function NeonHero() {
         <span className="jelly-orb top-[8%] left-[2%] h-64 w-64 bg-accent sm:h-80 sm:w-80" style={{ animationDelay: "0s, -1s" }} />
         <span className="jelly-orb top-[30%] right-[6%] h-80 w-80 bg-accent sm:h-[26rem] sm:w-[26rem]" style={{ animationDelay: "-4s, -3s" }} />
         <span className="jelly-orb bottom-[4%] left-[30%] h-56 w-72 bg-glow/60" style={{ animationDelay: "-8s, -2s" }} />
-        <span className="jelly-orb top-[18%] left-[38%] h-40 w-40 bg-glow" style={{ animationDelay: "-6s, -4.5s" }} />
-        <span className="jelly-orb top-[55%] left-[8%] h-32 w-40 bg-[#0ea5e9]/60" style={{ animationDelay: "-2s, -5s" }} />
       </div>
 
       {/* Background photo */}
       <div className="relative -z-10 mx-auto mb-6 h-80 w-56 md:absolute md:inset-y-0 md:right-6 md:mb-0 md:h-full md:w-[42%]">
-        <div className="absolute top-[42%] left-1/2 h-[70%] w-[95%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/40 blur-3xl" />
-        <div className="absolute top-[42%] left-1/2 h-[55%] w-[70%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-glow/25 blur-2xl" />
+        <div className="absolute top-[42%] left-1/2 h-[70%] w-[95%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/20 blur-3xl" />
         <Image
           src={photo}
           alt={`Portrait of ${site.name}`}
@@ -63,17 +60,22 @@ export default function NeonHero() {
           />
         </svg>
 
-        <p className="neon-glow mt-4 text-lg font-bold uppercase tracking-[0.2em] text-glow sm:text-xl">
-          {/* each part stays on one line; lines only break between parts */}
-          {site.role.split(" | ").map((part, i, all) =>
-            i < all.length - 1 ? (
-              <Fragment key={part}>
-                <span className="whitespace-nowrap">{part} |</span>{" "}
-              </Fragment>
-            ) : (
-              <span key={part} className="whitespace-nowrap">{part}</span>
-            ),
-          )}
+        {/* roles stack one per line until there is room for a single row,
+            so a separator never hangs at the end of a line */}
+        <p className="neon-glow mt-5 flex flex-col items-center gap-1 text-lg font-semibold tracking-[0.02em] text-glow sm:text-xl md:items-start xl:flex-row xl:gap-0 xl:text-lg">
+          {site.role.split(" | ").map((part, i) => (
+            <Fragment key={part}>
+              {i > 0 && (
+                <>
+                  <span className="sr-only">, </span>
+                  <span aria-hidden className="hidden px-3 text-glow/50 xl:inline">
+                    ·
+                  </span>
+                </>
+              )}
+              <span className="whitespace-nowrap">{part}</span>
+            </Fragment>
+          ))}
         </p>
 
         <div className="mt-10 flex flex-wrap justify-center gap-4 md:justify-start">

@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
-import { Dancing_Script, Inter, Space_Grotesk } from "next/font/google";
+import { Bricolage_Grotesque, Dancing_Script, Onest } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ParticlesBackground from "@/components/ParticlesBackground";
 import { site, siteUrl } from "@/data/site";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const grotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-grotesk" });
+const onest = Onest({ subsets: ["latin"], variable: "--font-body" });
+// opsz axis: large headings get Bricolage's narrower, sharper display cut automatically
+const bricolage = Bricolage_Grotesque({ subsets: ["latin"], axes: ["opsz"], variable: "--font-display" });
 const dancing = Dancing_Script({ subsets: ["latin"], weight: ["700"], variable: "--font-dancing" });
 
 export const metadata: Metadata = {
@@ -37,7 +38,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${grotesk.variable} ${dancing.variable}`}>
+    <html lang="en" className={`${onest.variable} ${bricolage.variable} ${dancing.variable}`}>
       <body className="flex min-h-screen flex-col font-sans antialiased">
         <ParticlesBackground />
         <Navbar />

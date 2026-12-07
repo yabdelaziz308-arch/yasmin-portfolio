@@ -16,18 +16,12 @@ export default function Navbar() {
   return (
     <header className="sticky top-3 z-50 mx-auto mt-3 w-full max-w-6xl px-4 sm:px-6">
       <div className="rounded-2xl border border-white/10 bg-secondary/70 shadow-sm backdrop-blur-xl">
-      <nav className="flex items-center justify-between py-2.5 pr-2.5 pl-3">
+      <nav className="flex items-center justify-between py-2.5 pr-2.5 pl-5">
         <Link
           href="/"
-          className="flex items-center gap-2.5 font-serif text-lg font-bold text-ink"
+          className="font-serif text-lg font-bold text-ink"
           onClick={() => setOpen(false)}
         >
-          <span
-            aria-hidden
-            className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-accent to-glow text-xs font-bold text-white shadow-[0_0_14px_rgb(99_102_241/0.6)]"
-          >
-            YA
-          </span>
           {site.name}
         </Link>
 

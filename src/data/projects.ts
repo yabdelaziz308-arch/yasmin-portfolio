@@ -12,6 +12,10 @@ export interface Project {
   /** Short label shown on cards, e.g. "Desktop app · Productivity" */
   category: string;
   featured?: boolean;
+  /** The one featured project shown large on the Home page (move this flag to change it) */
+  lead?: boolean;
+  /** This website: shown as a short note under the project grid instead of a full card */
+  thisSite?: boolean;
   liveUrl?: string;
   repoUrl?: string;
 }
@@ -37,6 +41,7 @@ export const projects: Project[] = [
     year: "2026",
     category: "Desktop app · Reading",
     featured: true,
+    lead: true,
     repoUrl: "https://github.com/yabdelaziz308-arch/e-reader-app",
   },
   {
@@ -86,7 +91,8 @@ export const projects: Project[] = [
   {
     slug: "portfolio-site",
     title: "Personal Portfolio",
-    summary: "This website — built with Next.js, TypeScript and Tailwind CSS.",
+    summary:
+      "This website, designed and built end to end: a neon-sign hero, statically generated pages and content driven by typed data files.",
     description: [
       "My personal portfolio, designed around a dark navy, blue and light blue palette, with an animated neon hero and floating particles.",
     ],
@@ -99,6 +105,7 @@ export const projects: Project[] = [
     ],
     year: "2026",
     category: "Website · Personal brand",
+    thisSite: true,
     repoUrl: "https://github.com/yabdelaziz308-arch/yasmin-portfolio",
   },
 ];

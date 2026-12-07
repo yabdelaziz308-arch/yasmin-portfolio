@@ -28,9 +28,9 @@ function cssVar(name: string, fallback: string) {
 /**
  * Ambient floating-particles background.
  * Fixed behind all content, ignores the mouse, respects "reduce motion",
- * and uses the site palette (secondary = light grey, accent = black).
- * Full strength on the Home page; fewer and fainter on text-heavy pages
- * so particles don't compete with paragraphs.
+ * and uses the site palette (light blue, white, blue). Kept quiet so the
+ * neon name stays the one light source: a sparse field on the Home page,
+ * and barely there on text-heavy pages so particles don't compete with paragraphs.
  */
 export default function ParticlesBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -42,8 +42,8 @@ export default function ParticlesBackground() {
     const ctx = canvas?.getContext("2d");
     if (!canvas || !ctx) return;
 
-    const alphaScale = subtle ? 0.3 : 1;
-    const countScale = subtle ? 0.5 : 1;
+    const alphaScale = subtle ? 0.2 : 0.55;
+    const countScale = subtle ? 0.3 : 0.5;
 
     // [colour, min opacity, max opacity] — mostly soft light blue and white,
     // with a few blue particles as the accent.

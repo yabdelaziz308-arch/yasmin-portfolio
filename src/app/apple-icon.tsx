@@ -1,10 +1,15 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import { ImageResponse } from "next/og";
 
-// iPhone/iPad home-screen icon (180×180), generated at build time.
+// iPhone/iPad home-screen icon (180×180), generated at build time (iOS rounds the corners).
+// A script "Y" from the neon hero, glowing on navy. Same mark as icon.tsx.
 export const size = { width: 180, height: 180 };
 export const contentType = "image/png";
 
-export default function AppleIcon() {
+export default async function AppleIcon() {
+  const script = await readFile(path.join(process.cwd(), "src/assets/fonts/DancingScript-Bold.ttf"));
+
   return new ImageResponse(
     (
       <div
@@ -15,18 +20,21 @@ export default function AppleIcon() {
           alignItems: "center",
           justifyContent: "center",
           background: "#101828",
-          backgroundImage: "radial-gradient(circle, rgba(59,130,246,0.45) 0%, rgba(16,24,40,0) 70%)",
           color: "#f8fafc",
-          fontSize: 92,
+          fontFamily: "Dancing Script",
+          fontSize: 140,
           fontWeight: 700,
-          fontStyle: "italic",
-          fontFamily: "serif",
-          textShadow: "0 0 18px rgba(147,197,253,0.8)",
+          paddingTop: 10,
+          textShadow:
+            "0 0 4px rgba(147,197,253,0.9), 0 0 14px rgba(59,130,246,1), 0 0 30px rgba(59,130,246,0.7)",
         }}
       >
-        YA
+        Y
       </div>
     ),
-    size,
+    {
+      ...size,
+      fonts: [{ name: "Dancing Script", data: script, weight: 700, style: "normal" }],
+    },
   );
 }

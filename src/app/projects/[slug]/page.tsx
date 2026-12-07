@@ -29,12 +29,12 @@ export default async function ProjectDetailsPage({ params }: Props) {
         ← Back to projects
       </Link>
 
-      <header className="hero-panel relative isolate mt-6 overflow-hidden rounded-3xl px-8 py-12 sm:px-12">
-        <p className="eyebrow">
+      <header className="mt-8 border-b border-white/10 pb-12">
+        <h1 className="font-serif text-4xl font-bold sm:text-5xl">{project.title}</h1>
+        <p className="mt-3 text-sm font-medium text-ink-soft">
           {project.year} · {project.category}
         </p>
-        <h1 className="mt-3 font-serif text-4xl font-bold sm:text-5xl">{project.title}</h1>
-        <p className="mt-4 max-w-2xl text-lg">{project.summary}</p>
+        <p className="mt-5 max-w-2xl text-lg">{project.summary}</p>
         {(project.liveUrl || project.repoUrl) && (
           <div className="mt-8 flex flex-wrap gap-4">
             {project.liveUrl && (
@@ -64,7 +64,7 @@ export default async function ProjectDetailsPage({ params }: Props) {
       <div className="mt-12 grid gap-12 lg:grid-cols-[1.6fr_1fr]">
         <section>
           <h2 className="font-serif text-2xl font-bold">Overview</h2>
-          <div className="mt-4 space-y-4 text-lg leading-relaxed text-ink-soft">
+          <div className="mt-4 max-w-[38rem] space-y-4 text-lg leading-relaxed text-ink-soft">
             {project.description.map((para) => (
               <p key={para}>{para}</p>
             ))}

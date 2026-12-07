@@ -14,7 +14,7 @@ const facts = [
 export default function AboutPage() {
   return (
     <>
-      <SectionHeading eyebrow="Get to know me" title="About Me" />
+      <SectionHeading title="About Me" />
 
       <div className="grid gap-12 lg:grid-cols-[1.5fr_1fr]">
         <div className="space-y-5 text-lg leading-relaxed text-ink-soft">

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import LeadProject from "@/components/LeadProject";
 import NeonHero from "@/components/NeonHero";
 import ProjectCard from "@/components/ProjectCard";
 import { projects } from "@/data/projects";
@@ -6,6 +7,8 @@ import { skillGroups } from "@/data/skills";
 
 export default function HomePage() {
   const featured = projects.filter((p) => p.featured).slice(0, 3);
+  const lead = featured.find((p) => p.lead) ?? featured[0];
+  const others = featured.filter((p) => p !== lead);
 
   return (
     <>
@@ -38,8 +41,7 @@ export default function HomePage() {
       <section className="mt-24">
         <div className="mb-8 flex items-end justify-between gap-4">
           <div>
-            <p className="eyebrow">Selected work</p>
-            <h2 className="mt-3 font-serif text-4xl font-bold">Featured Projects</h2>
+            <h2 className="font-serif text-4xl font-bold">Featured Projects</h2>
           </div>
           <Link
             href="/projects"
@@ -48,11 +50,14 @@ export default function HomePage() {
             All projects →
           </Link>
         </div>
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {featured.map((p) => (
-            <ProjectCard key={p.slug} project={p} />
-          ))}
-        </div>
+        {lead && <LeadProject project={lead} />}
+        {others.length > 0 && (
+          <div className="mt-6 grid gap-6 sm:grid-cols-2">
+            {others.map((p) => (
+              <ProjectCard key={p.slug} project={p} />
+            ))}
+          </div>
+        )}
         <Link
           href="/projects"
           className="mt-8 block rounded-full border border-white/15 bg-white/5 py-3 text-center font-semibold transition-colors hover:border-glow/60 hover:bg-accent/20 sm:hidden"

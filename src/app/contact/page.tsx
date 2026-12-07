@@ -9,41 +9,46 @@ export default function ContactPage() {
   return (
     <>
       <SectionHeading
-        eyebrow="Say hello"
         title="Contact"
         description="Have a project in mind, a question, or just want to connect? Send me a message."
       />
 
       <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr]">
-        <div className="space-y-6">
-          <div className="rounded-2xl bg-secondary p-6 shadow-sm">
-            <h2 className="eyebrow">Email</h2>
-            <a href={`mailto:${site.email}`} className="mt-2 block text-lg font-semibold break-all hover:underline">
-              {site.email}
-            </a>
+        {/* contact details as one plain list, not a card per fact */}
+        <dl className="divide-y divide-white/10 self-start border-y border-white/10">
+          <div className="py-5">
+            <dt className="text-sm font-medium text-ink-soft">Email</dt>
+            <dd className="mt-1">
+              <a
+                href={`mailto:${site.email}`}
+                className="text-lg font-semibold underline-offset-4 hover:underline hover:decoration-glow"
+              >
+                {site.email}
+              </a>
+            </dd>
           </div>
-          <div className="rounded-2xl bg-secondary p-6 shadow-sm">
-            <h2 className="eyebrow">Location</h2>
-            <p className="mt-2 text-lg font-semibold">{site.location}</p>
+          <div className="py-5">
+            <dt className="text-sm font-medium text-ink-soft">Location</dt>
+            <dd className="mt-1 text-lg font-semibold">{site.location}</dd>
           </div>
-          <div className="rounded-2xl bg-secondary p-6 shadow-sm">
-            <h2 className="eyebrow">Find me online</h2>
-            <ul className="mt-3 flex flex-wrap gap-3">
+          <div className="py-5">
+            <dt className="text-sm font-medium text-ink-soft">Online</dt>
+            <dd className="mt-1 flex flex-wrap gap-x-6 gap-y-1 text-lg font-semibold">
               {site.socials.map((s) => (
-                <li key={s.label}>
-                  <a
-                    href={s.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-block rounded-full bg-primary px-4 py-1.5 text-sm font-semibold transition hover:bg-accent"
-                  >
-                    {s.label} ↗
-                  </a>
-                </li>
+                <a
+                  key={s.label}
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline-offset-4 hover:underline hover:decoration-glow"
+                >
+                  {s.label} <span aria-hidden>↗</span>
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
               ))}
-            </ul>
+            </dd>
           </div>
-        </div>
+        </dl>
 
         <ContactForm />
       </div>
