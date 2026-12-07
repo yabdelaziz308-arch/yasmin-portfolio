@@ -43,7 +43,7 @@ export default function NeonHero() {
 
       {/* Neon content */}
       <div className="relative pb-10 text-center md:w-[58%] md:pb-0 md:text-left">
-        <h1 className="neon-textfont-script text-5xl leading-tight sm:text-6xl lg:text-7xl">
+        <h1 className="neon-text font-script text-5xl leading-tight sm:text-6xl lg:text-7xl">
           {site.name}
         </h1>
 
